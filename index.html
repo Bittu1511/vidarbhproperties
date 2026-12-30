@@ -386,7 +386,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 .card-save{color:var(--brand);width:34px;height:34px;}.card-save .ic{width:19px;height:19px;}
 .card-loc .ic,.spec-item .ic{color:var(--brand);}
 [style*="font-size:4"]>.ic,[style*="font-size:5"]>.ic,[style*="font-size:6"]>.ic,.success-icon .ic{color:var(--brand);stroke-width:1.3;}
-button>.ic:only-child{display:block;}
+.detail-back .ic,.modal-close .ic,.lightbox-close .ic,.card-save .ic{display:block;}
 .detail-back,.modal-close,.lightbox-close{padding:0;color:var(--dark);}.lightbox-close{color:#fff;}
 .detail-back .ic{width:22px;height:22px;stroke-width:2;}
 .seller-avatar .ic{width:26px;height:26px;}
@@ -442,15 +442,15 @@ button>.ic:only-child{display:block;}
       </div>
       <button class="btn-next" onclick="verifyLoginOTP()">✓ Verify & Login</button>
       <div style="text-align:center;margin-top:10px;display:flex;gap:16px;justify-content:center">
-        <button style="background:none;border:none;color:var(--brand);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit" onclick="sendLoginOTP()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> Resend OTP</button>
+        <button style="background:none;border:none;color:var(--brand);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap" onclick="sendLoginOTP()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> Resend OTP</button>
         <button style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit" onclick="document.getElementById('lm-s1').style.display='block';document.getElementById('lm-s2').style.display='none'">← बदलवा</button>
       </div>
     </div>
     <div id="lm-s3" style="display:none;text-align:center;padding:8px 0">
       <div style="font-size:44px;margin-bottom:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg></div>
-      <div style="font-size:16px;font-weight:800;color:var(--dark)">Login झाले!</div>
+      <div style="font-size:16px;font-weight:800;color:var(--dark)" id="lm-done">Login झाले!</div>
       <div style="font-size:12px;color:var(--muted);margin-top:4px" id="lm-show-email"></div>
-      <div style="display:flex;gap:10px;margin-top:18px">
+      <div id="lm-acct" style="display:flex;gap:10px;margin-top:18px">
         <button class="btn-call" style="border-radius:10px;flex:1" onclick="closeModal('loginOverlay');showPage('dash')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg> My Listings</button>
         <button style="flex:1;background:var(--bg);color:var(--dark);border:1.5px solid var(--border);border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit" onclick="doLogout()">Logout</button>
       </div>
@@ -950,11 +950,16 @@ async function verifyOTP(email, token) {
 // ═══════════════════════════════════════
 //  LOGIN MODAL FUNCTIONS
 // ═══════════════════════════════════════
+let afterLogin=null;
 function openLoginModal() {
+  afterLogin=null;
+  document.getElementById('lmSub').style.display='';
   if (curUser) {
+    document.getElementById('lm-acct').style.display='flex';
+    document.getElementById('lm-done').textContent='तुम्ही login आहात';
     showLmStep(3);
     document.getElementById('lmTitle').textContent='My Account';
-    document.getElementById('lmSub').textContent='Logged in ✓';
+    document.getElementById('lmSub').style.display='none';
     document.getElementById('lm-show-email').textContent=curUser.email||'';
   } else {
     showLmStep(1);
@@ -1000,10 +1005,14 @@ async function verifyLoginOTP() {
   updateNavBtn(); updateDashUI();
   showLmStep(3);
   document.getElementById('lm-show-email').textContent=curUser.email;
-  document.getElementById('lmTitle').textContent='My Account';
-  showToast('Login successful! Welcome');
+  document.getElementById('lmTitle').textContent='';
+  document.getElementById('lmSub').style.display='none';
+  document.getElementById('lm-acct').style.display='none';
+  document.getElementById('lm-done').textContent='Login झाले!';
+  const next=afterLogin; afterLogin=null;
+  setTimeout(()=>{ if(document.getElementById('loginOverlay').classList.contains('open')) closeModal('loginOverlay'); if(next) next(); },1300);
   recordUser(pendingEmail).catch(()=>{});
-  if(document.getElementById('page-post').classList.contains('active')&&document.getElementById('fs-4').classList.contains('active')){closeModal('loginOverlay');goStep(4);}
+  if(document.getElementById('page-post').classList.contains('active')&&document.getElementById('fs-4').classList.contains('active')) goStep(4);
 }
 
 async function recordUser(email) {
@@ -1357,7 +1366,7 @@ async function renderSavedPage(){
 //  POST LISTING
 // ═══════════════════════════════════════
 function checkLoginPost(){
-  if(!curUser){openLoginModal();showToast('पहिले Login करा');return;}
+  if(!curUser){openLoginModal();afterLogin=()=>showPage('post');showToast('पहिले Login करा');return;}
   showPage('post');
 }
 
@@ -1855,10 +1864,12 @@ function kmApart(a,b){
 
 // ── Page numbers ──
 let keepList=false, homeY=0;
-function backHome(){ if(history.state?.depth>0) history.back(); else{ keepList=true; showPage('home'); } }
+function backHome(){ if(history.state?.depth>0) stepBack(1); else{ keepList=true; showPage('home'); } }
 
 // ── Phone back button: photo or window → page → list, and only then out of the site ──
-let navPop=false;
+let navPop=false, stepping=false;
+// Going back takes a moment; a second request in that time would leave the site
+function stepBack(n){ if(stepping) return; stepping=true; setTimeout(()=>{stepping=false;},800); history.go(-n); }
 const LAYERS=['lightbox','loginOverlay','shareSheet','filterSheet'];
 const layerOpen=()=>LAYERS.some(id=>$p(id).classList.contains('open'));
 const pageUrl=(page,id)=>location.pathname+(page==='detail'?'#listing-'+id:page==='guide'?'#guide-'+id:'');
@@ -1867,7 +1878,7 @@ function navPage(page){
   if(navPop) return;
   const st=history.state||{page:'home',depth:0}, id=page==='detail'?curL?.id:page==='guide'?guideId:undefined, depth=st.depth||0;
   try{
-    if(page==='home'){ if(depth>0) history.go(-depth); return; }
+    if(page==='home'){ if(depth>0) stepBack(depth); return; }
     if(!st.layer&&st.page===page&&st.id===id) return;
     const swap=st.layer||page==='success';
     history[swap?'replaceState':'pushState']({page,id,depth:swap?Math.max(depth,1):depth+1},'',pageUrl(page,id));
@@ -1877,10 +1888,10 @@ function layerOpened(){
   const st=history.state||{page:'home',depth:0}; if(st.layer||navPop) return;
   try{ history.pushState({...st,layer:true,depth:(st.depth||0)+1},'',location.href); }catch(e){}
 }
-function layerClosed(){ setTimeout(()=>{ if(!navPop&&history.state?.layer&&!layerOpen()) history.back(); },0); }
+function layerClosed(){ setTimeout(()=>{ if(!navPop&&history.state?.layer&&!layerOpen()) stepBack(1); },0); }
 window.addEventListener('popstate',async e=>{
   const st=e.state||{page:'home',depth:0}, now=document.querySelector('.page.active')?.id.slice(5);
-  navPop=true;
+  navPop=true; stepping=false;
   try{
     closeLightbox(); closeModal('loginOverlay'); closeSheet(); closeShareSheet();
     if(st.page===now&&(st.id===undefined||st.id===(now==='detail'?curL?.id:guideId))) return;

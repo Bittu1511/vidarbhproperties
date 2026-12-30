@@ -2,14 +2,14 @@
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#C84B31">
 <meta name="description" content="विदर्भ प्रॉपर्टीज - महाराष्ट्र / विदर्भ मधील जमीन, घर आणि मालमत्ता खरेदी-विक्री">
 <title>Vidarbh Properties | विदर्भ प्रॉपर्टीज</title>
 <meta property="og:site_name"   content="VidarbhProperties" id="og-site">
 <meta property="og:type"        content="website" id="og-type">
 <meta property="og:title"       content="Vidarbh Properties | विदर्भ प्रॉपर्टीज" id="og-title">
-<meta property="og:description" content="महाराष्ट्र / विदर्भ मधील जमीन, घर, शेत, दुकान — थेट मालकाशी संपर्क" id="og-desc">
+<meta property="og:description" content="महाराष्ट्र / विदर्भ मधील जमीन, घर, शेत, दुकान — एकाच ठिकाणी" id="og-desc">
 <meta property="og:image"       content="https://vidarbhproperties.in/og-cover.png" id="og-image">
 <meta property="og:url"         content="https://vidarbhproperties.in" id="og-url">
 <meta name="twitter:card"        content="summary_large_image">
@@ -277,9 +277,123 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 .lightbox-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.4);font-size:12px;font-family:inherit;pointer-events:none;white-space:nowrap;}
 .detail-gallery img{cursor:zoom-in;}
 
+/* ── HOME: HERO WITH PHOTO, PLACE SEARCH, LOWER SECTIONS ── */
+#page-home{padding-bottom:0;}
+.hero{padding:0;display:flex;flex-direction:column;}
+.hero::before,.hero::after{display:none;}
+.hero-copy{padding:26px 16px 22px;}
+.hero-title{text-wrap:balance;font-size:32px;line-height:1.25;margin:0;}
+.hero-sub{font-size:16px;margin:8px 0 0;color:#FBE9E4;}
+.hero-stats{gap:32px;margin-top:18px;}
+.hero-stat-num{font-size:26px;}
+.hero-stat-lbl{font-size:14px;color:#FBE9E4;}
+.hero-photo{display:block;width:100%;height:165px;object-fit:cover;}
+.finder{position:relative;z-index:2;margin:-26px 12px 0;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(26,26,46,.12);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.finder.no-photo{margin-top:12px;}
+.finder .wide{grid-column:1/-1;}
+.finder label{display:block;font-size:13px;font-weight:700;color:var(--dark);min-width:0;}
+.finder input,.finder select,.finder-btn{width:100%;height:46px;border-radius:10px;font-size:16px;font-family:inherit;}
+.finder input,.finder select{margin-top:3px;border:1.5px solid var(--border);padding:0 10px;color:var(--text);background:var(--white);text-overflow:ellipsis;}
+.finder input:focus,.finder select:focus{border-color:var(--brand);outline:2px solid var(--brand-light);}
+.finder select:disabled{background:var(--bg);color:var(--muted);}
+.finder-btn{border:none;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;align-self:end;}
+.finder-btn:hover{background:var(--brand-dark);}
+.place-note{margin:0 16px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px;color:var(--text);}
+.place-note[hidden]{display:none;}
+.link-btn{border:none;background:none;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0;}
+#results{scroll-margin-top:70px;}
+.info-sec{padding:36px 16px;}
+.info-sec.tint{background:var(--brand-light);margin-top:32px;}
+.info-sec h2,.sell-band h2,.guide-body h1{font-size:26px;line-height:1.3;color:var(--dark);}
+.how-steps{list-style:none;display:grid;gap:22px;margin-top:18px;counter-reset:s;}
+.how-steps li{counter-increment:s;border-top:3px solid var(--brand);padding-top:12px;}
+.how-steps h3::before{content:counter(s) ". ";}
+.how-steps h3,.read-list h3{font-size:18px;line-height:1.4;color:var(--dark);}
+.how-steps p,.read-list p{font-size:16px;color:#5F5A58;margin-top:3px;}
+.read-list{display:grid;margin-top:14px;}
+.read-list button{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--border);padding:16px 0;font-family:inherit;cursor:pointer;}
+.read-list button:hover h3{text-decoration:underline;color:var(--brand);}
+.sell-band{background:var(--brand-dark);padding:34px 16px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;}
+.sell-band h2{color:#fff;}
+.sell-band p{color:#FBE9E4;font-size:16px;margin-top:4px;}
+.sell-band button{background:var(--gold);color:var(--dark);border:none;border-radius:10px;height:50px;padding:0 26px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;}
+.site-foot{background:#F3EAE6;padding:30px 16px calc(96px + env(safe-area-inset-bottom));font-size:15px;color:#5F5A58;display:grid;gap:18px;}
+.site-foot h3{font-size:18px;color:var(--dark);}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px;}
+.foot-links button{border:none;background:none;font:inherit;font-weight:700;color:var(--dark);padding:8px 0;cursor:pointer;}
+.foot-links button:hover{text-decoration:underline;}
+.foot-credit{border-top:1px solid #DDCFC9;padding-top:12px;font-size:13px;}
+.foot-credit a{color:inherit;}
+.guide-body{max-width:760px;margin:0 auto;padding:18px 16px 110px;}
+.guide-body h2{font-size:19px;color:var(--dark);margin:24px 0 6px;}
+.guide-body p,.guide-body li{font-size:17px;line-height:1.7;}
+.guide-body ul{padding-left:22px;}
+.guide-body .lead{color:#5F5A58;margin-top:6px;}
+.guide-body .note{border-top:1px solid var(--border);margin-top:28px;padding-top:14px;font-size:15px;color:#5F5A58;}
+@media(min-width:768px){
+  .hero{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:370px;}
+  .hero-copy{padding:44px 32px 92px 40px;align-self:center;}
+  .hero-title{font-size:clamp(34px,4.4vw,56px);line-height:1.2;}
+  .hero-sub{font-size:19px;margin-top:12px;}
+  .hero-photo{height:100%;min-height:370px;max-height:440px;}
+  .finder{margin:-54px 40px 0;padding:18px;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+  .finder .wide{grid-column:span 3;}
+  .finder .s3{grid-column:span 1;}
+  .finder .s2{grid-column:span 2;}
+  .place-note{margin:0 40px 16px;}
+  .info-sec{padding:48px 40px;}
+  .how-steps{grid-template-columns:repeat(3,1fr);gap:32px;}
+  .read-list{grid-template-columns:1fr 1fr;gap:0 48px;}
+  .sell-band{padding:40px;}
+  .site-foot{padding:34px 40px 100px;}
+}
+/* ── DETAIL: LOCATION AND SELLER ── */
+.detail-map{background:var(--white);border:1.5px solid var(--border);height:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px;color:var(--text);cursor:default;}
+.map-text{flex:1 1 220px;min-width:0;font-size:16px;font-weight:600;line-height:1.5;color:var(--dark);overflow-wrap:anywhere;}
+.map-text small{display:block;font-size:14px;font-weight:400;color:#6B6462;}
+.map-btn{border:1.5px solid var(--brand);color:var(--brand);border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;}
+.map-btn:hover{background:var(--brand-light);}
+.seller-card{padding:16px;gap:14px;}
+.seller-avatar{width:52px;height:52px;color:var(--brand-dark);font-weight:800;}
+#d-seller{font-size:17px !important;color:var(--dark);}
+#d-stype,#d-sver{font-size:14px !important;}
+#d-stype{color:#6B6462 !important;}
+#d-sver.no{color:#6B6462 !important;font-weight:400 !important;}
+#d-sver:not(.no){color:#1F7A6F !important;}
+.area-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;}
+@media(max-width:600px){.form-row:has(.area-row){grid-template-columns:1fr;gap:0;}}
+/* ── SAVED PAGE ── */
+.saved-empty{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;color:#6B6462;}
+.saved-empty>div:nth-child(2){font-size:20px !important;}
+.saved-empty>div:nth-child(3){font-size:16px !important;}
+#savedGrid .listings-grid{padding:0;}
+@media(min-width:768px){#savedGrid{padding:24px 40px 90px !important;}}
+/* ── PAGE NUMBERS ── */
+#loadMoreWrap{padding:22px 12px 8px !important;}
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;}
+.pager button{min-width:44px;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--white);color:var(--dark);font:700 16px Mukta,sans-serif;cursor:pointer;}
+.pager button:hover:not(:disabled){border-color:var(--brand);color:var(--brand);}
+.pager button[aria-current]{background:var(--brand);border-color:var(--brand);color:#fff !important;}
+.pager button:disabled{opacity:.4;cursor:default;}
+.pager-info{margin-top:10px;font-size:15px;color:#6B6462;}
+@media(max-width:480px){#loadMoreWrap{padding:20px 8px 8px !important;}.pager{flex-wrap:nowrap;gap:4px;}.pager button{flex:0 1 42px;min-width:32px;padding:0;font-size:15px;}}
+/* ── ICONS ── */
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.24em;flex-shrink:0;}
+.ic.on{fill:currentColor;}
+.cat-icon,.cat-select-icon,.success-icon{color:var(--brand);line-height:1;}
+.cat-icon .ic{width:28px;height:28px;stroke-width:1.6;}.cat-select-icon .ic{width:32px;height:32px;stroke-width:1.5;}
+.bn-icon .ic{width:23px;height:23px;vertical-align:top;}
+.card-save{color:var(--brand);width:34px;height:34px;}.card-save .ic{width:19px;height:19px;}
+.card-loc .ic,.spec-item .ic{color:var(--brand);}
+[style*="font-size:4"]>.ic,[style*="font-size:5"]>.ic,[style*="font-size:6"]>.ic,.success-icon .ic{color:var(--brand);stroke-width:1.3;}
+button>.ic:only-child{display:block;}
+.detail-back,.modal-close,.lightbox-close{padding:0;color:var(--dark);}.lightbox-close{color:#fff;}
+.detail-back .ic{width:22px;height:22px;stroke-width:2;}
+.seller-avatar .ic{width:26px;height:26px;}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol><symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol><symbol id="i-plot" viewBox="0 0 24 24"><path d="M3 6l6-2.5 6 2.5 6-2.5V18l-6 2.5L9 18l-6 2.5zM9 3.5V18M15 6v14.5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol><symbol id="i-farm" viewBox="0 0 24 24"><path d="M12 21v-9M12 14c-4.5 0-6.5-2.5-6.5-6.5C10 7.5 12 10 12 14zM12 12c0-4 2-7 6.5-7.5C18.5 9 16.5 12 12 12zM5 21h14"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5zM5.5 10v7M10 10v7M14 10v7M18.5 10v7M3 20h18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5c-4.5-5-7-8.3-7-11.5a7 7 0 0 1 14 0c0 3.2-2.5 6.5-7 11.5z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-date" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.5h3l1.7 4.3-2.1 1.7a12 12 0 0 0 5.9 5.9l1.7-2.1 4.3 1.7v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.7a2 2 0 0 1 2-2.2z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h3l9 4.5v-13L7 10zM19 9.5a4 4 0 0 1 0 5M8 14.5l1.5 5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.7"/><circle cx="17.5" cy="5.7" r="2.7"/><circle cx="17.5" cy="18.3" r="2.7"/><path d="M8.4 10.7l6.7-3.7M8.4 13.3l6.7 3.7"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5C5 15.3 3 12.2 3 8.9A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 1.9c0 3.3-2 6.4-9 11.6z"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 9.5L5 4h14l2 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h4L9 5.5h6L16.5 8h4v11.5h-17z"/><circle cx="12" cy="13.3" r="3.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.8 1.9-1.8h1.7V2.8C16.8 2.6 16 2.5 15 2.5c-2.6 0-4.3 1.5-4.3 4.4v2.6H7.5V13h3.2v8"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11.5 5.5L5 12l6.5 6.5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol><symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l16 16"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-6.5h18V19M3 16.5h18M5 12.5V7a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 7v5.5M8.5 12.5V10h7v2.5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.5 11v5M13.5 11v5"/></symbol></svg>
 
 <div class="loading-overlay" id="loadingOverlay">
   <div class="spin"></div>
@@ -294,7 +408,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
   <div class="nav-actions">
     <button class="btn-lang" onclick="toggleLang()" id="langBtn">मराठी</button>
     <button class="btn-login-nav" id="navLoginBtn" onclick="openLoginModal()">
-      <span id="navLoginIcon">👤</span>
+      <span id="navLoginIcon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span>
       <span id="navLoginText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Login</span>
     </button>
     <button class="btn-post-nav" onclick="checkLoginPost()">+ जाहिरात</button>
@@ -305,7 +419,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
   <div class="modal-box">
     <div class="modal-hdr">
       <div class="modal-title" id="lmTitle">Login / Sign Up</div>
-      <button class="modal-close" onclick="closeModal('loginOverlay')">✕</button>
+      <button class="modal-close" onclick="closeModal('loginOverlay')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-sub" id="lmSub">Email OTP ने login करा • No password needed</div>
     <div id="lm-s1">
@@ -314,10 +428,10 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
         <input class="form-input" type="email" id="lm-email" placeholder="yourname@gmail.com"
           onkeydown="if(event.key==='Enter')sendLoginOTP()">
       </div>
-      <button class="btn-next" id="lmBtn" onclick="sendLoginOTP()">📧 OTP पाठवा</button>
+      <button class="btn-next" id="lmBtn" onclick="sendLoginOTP()">OTP पाठवा</button>
     </div>
     <div id="lm-s2" style="display:none">
-      <div class="info-box info-green">📧 Gmail तपासा! <strong>6-digit OTP</strong> पाठवला.<br>Spam folder पण तपासा.</div>
+      <div class="info-box info-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg> Gmail तपासा! <strong>6-digit OTP</strong> पाठवला.<br>Spam folder पण तपासा.</div>
       <div class="otp-inputs" id="lm-otp">
         <input class="otp-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]*" oninput="onav(this,0,'lm-otp')" onkeydown="otpKey(event,this,0,'lm-otp')">
         <input class="otp-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]*" oninput="onav(this,1,'lm-otp')" onkeydown="otpKey(event,this,1,'lm-otp')">
@@ -328,16 +442,16 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
       </div>
       <button class="btn-next" onclick="verifyLoginOTP()">✓ Verify & Login</button>
       <div style="text-align:center;margin-top:10px;display:flex;gap:16px;justify-content:center">
-        <button style="background:none;border:none;color:var(--brand);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit" onclick="sendLoginOTP()">🔄 Resend OTP</button>
+        <button style="background:none;border:none;color:var(--brand);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit" onclick="sendLoginOTP()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> Resend OTP</button>
         <button style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit" onclick="document.getElementById('lm-s1').style.display='block';document.getElementById('lm-s2').style.display='none'">← बदलवा</button>
       </div>
     </div>
     <div id="lm-s3" style="display:none;text-align:center;padding:8px 0">
-      <div style="font-size:44px;margin-bottom:10px">✅</div>
+      <div style="font-size:44px;margin-bottom:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg></div>
       <div style="font-size:16px;font-weight:800;color:var(--dark)">Login झाले!</div>
       <div style="font-size:12px;color:var(--muted);margin-top:4px" id="lm-show-email"></div>
       <div style="display:flex;gap:10px;margin-top:18px">
-        <button class="btn-call" style="border-radius:10px;flex:1" onclick="closeModal('loginOverlay');showPage('dash')">📋 My Listings</button>
+        <button class="btn-call" style="border-radius:10px;flex:1" onclick="closeModal('loginOverlay');showPage('dash')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg> My Listings</button>
         <button style="flex:1;background:var(--bg);color:var(--dark);border:1.5px solid var(--border);border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit" onclick="doLogout()">Logout</button>
       </div>
     </div>
@@ -346,25 +460,32 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 
 <div id="page-home" class="page active">
   <div class="hero">
-    <div class="hero-title" id="hero-title">महाराष्ट्र / विदर्भ मधील<br>प्रॉपर्टी शोधा 🏡</div>
-    <div class="hero-sub" id="hero-sub">जमीन, घर, शेती, दुकान – थेट संपर्क</div>
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="परिसर, गाव शोधा... (e.g. Amravati plot)" oninput="dbSearch()">
-      <button class="search-btn" onclick="loadListings(true)">🔍</button>
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title">प्लॉट, शेती की घर? शोधा एका क्लिकवर!</h1>
+      <div class="hero-sub" id="hero-sub">विदर्भातील प्रॉपर्टी, एकाच ठिकाणी.</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num" id="stat-total">–</div><div class="hero-stat-lbl" data-t="nListings"></div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="stat-verified">–</div><div class="hero-stat-lbl" data-t="nVerified"></div></div>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-num" id="stat-total">–</div><div class="hero-stat-lbl">Listings</div></div>
-      <div class="hero-stat"><div class="hero-stat-num" id="stat-verified">–</div><div class="hero-stat-lbl">Verified</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">Maharashtra</div><div class="hero-stat-lbl">& Vidarbh Region</div></div>
-    </div>
+    <img class="hero-photo" src="hero.jpg" alt="" fetchpriority="high" onerror="this.remove();document.getElementById('finder').classList.add('no-photo')">
   </div>
+  <form class="finder" id="finder" onsubmit="event.preventDefault();findNow()">
+    <label class="wide"><span data-t="lSearch"></span><input type="search" id="searchInput" data-ph="searchEg" oninput="dbSearch()"></label>
+    <label class="s3"><span data-t="lState"></span><select id="pl-s"><option data-t="state"></option></select></label>
+    <label class="s3"><span data-t="lDist"></span><select id="pl-d" onchange="pickDistrict()"></select></label>
+    <label class="s3"><span data-t="lTal"></span><select id="pl-t" onchange="pickTaluka()"></select></label>
+    <label class="s2"><span data-t="lPin"></span><input type="text" id="pl-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="444601" oninput="typePin()"></label>
+    <label class="s2"><span data-t="lKm"></span><select id="pl-km" onchange="if(pinOk())loadListings(true)"><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option><option value="100">100 km</option></select></label>
+    <button class="finder-btn wide s2" type="submit" data-t="find"></button>
+  </form>
   <div class="section">
     <div class="section-title">श्रेणी | Categories</div>
     <div class="categories">
-      <button class="cat-btn active" onclick="filterCat('all',this)"><span class="cat-icon">🏘️</span><span class="cat-label">All<br><span class="cat-label-mr">सर्व</span></span></button>
-      <button class="cat-btn" onclick="filterCat('Plot',this)"><span class="cat-icon">🌿</span><span class="cat-label">Plot<br><span class="cat-label-mr">जमीन</span></span></button>
-      <button class="cat-btn" onclick="filterCat('House',this)"><span class="cat-icon">🏠</span><span class="cat-label">House<br><span class="cat-label-mr">घर</span></span></button>
-      <button class="cat-btn" onclick="filterCat('Farm',this)"><span class="cat-icon">🌾</span><span class="cat-label">Farm<br><span class="cat-label-mr">शेत</span></span></button>
+      <button class="cat-btn active" onclick="filterCat('all',this)"><span class="cat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-all"/></svg></span><span class="cat-label">All<br><span class="cat-label-mr">सर्व</span></span></button>
+      <button class="cat-btn" onclick="filterCat('Plot',this)"><span class="cat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plot"/></svg></span><span class="cat-label">Plot<br><span class="cat-label-mr">जमीन</span></span></button>
+      <button class="cat-btn" onclick="filterCat('House',this)"><span class="cat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span class="cat-label">House<br><span class="cat-label-mr">घर</span></span></button>
+      <button class="cat-btn" onclick="filterCat('Farm',this)"><span class="cat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-farm"/></svg></span><span class="cat-label">Farm<br><span class="cat-label-mr">शेत</span></span></button>
     </div>
   </div>
   <div class="filter-bar">
@@ -374,30 +495,39 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
     <button class="filter-chip" onclick="setPrice(1000000,2500000,this)">₹10–25L</button>
     <button class="filter-chip" onclick="setPrice(2500000,5000000,this)">₹25–50L</button>
     <button class="filter-chip" onclick="setPrice(5000000,9e9,this)">₹50L+</button>
-    <button class="filter-chip" onclick="openSheet()">⚙️ Filter</button>
+    <button class="filter-chip" onclick="openSheet()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"/></svg> Filter</button>
   </div>
   <div class="ad-banner" style="cursor:pointer" onclick="window.open('https://homeloans.sbi.bank.in/','_blank')">
-    <div><div class="ad-text">🏦 SBI Home Loan</div><div class="ad-sub">8.5% व्याजदर • त्वरित मंजुरी</div></div>
+    <div><div class="ad-text"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bank"/></svg> SBI Home Loan</div><div class="ad-sub">8.5% व्याजदर • त्वरित मंजुरी</div></div>
     <button class="ad-cta" onclick="event.stopPropagation();window.open('https://homeloans.sbi.bank.in/','_blank')">अर्ज करा</button>
   </div>
-  <div class="section-title" style="padding:0 16px 10px">ताज्या जाहिराती | Latest Listings</div>
+  <div class="section-title" id="results" style="padding:0 16px 10px">ताज्या जाहिराती | Latest Listings</div>
+  <div class="place-note" id="placeNote" aria-live="polite" hidden></div>
   <div id="listingsGrid" class="listings-grid"></div>
-  <div id="loadMoreWrap" style="padding:16px;text-align:center;display:none">
-    <button onclick="loadMore()" style="background:var(--brand-light);color:var(--brand);border:2px solid var(--brand);border-radius:10px;padding:12px 32px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">अधिक पहा | Load More</button>
-  </div>
+  <div id="loadMoreWrap" style="text-align:center;display:none"></div>
+  <section class="info-sec tint"><h2 data-t="how"></h2><ol class="how-steps" id="howSteps"></ol></section>
+  <section class="info-sec" id="reads"><h2 data-t="before"></h2><div class="read-list" id="readList"></div></section>
+  <section class="sell-band"><div><h2 data-t="sellH"></h2><p data-t="sellP"></p></div><button onclick="checkLoginPost()" data-t="postAd"></button></section>
+  <footer class="site-foot">
+    <div><h3>VidarbhProperties</h3><p data-t="foot"></p></div>
+    <div class="foot-links"><button onclick="document.getElementById('reads').scrollIntoView()" data-t="before"></button><button onclick="showPage('saved')" data-t="saved"></button><button onclick="showPage('dash')" data-t="myAds"></button><button onclick="checkLoginPost()" data-t="postAd"></button></div>
+    <p class="foot-credit"><span data-t="crPhoto"></span>: <a href="https://commons.wikimedia.org/wiki/File:Modern_House_Eraviputhenthurai_Mar24_A7C_10223.jpg" target="_blank" rel="noopener">Timothy A. Gonsalves</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). <span data-t="crPin"></span>: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+  </footer>
 </div>
+
+<div id="page-guide" class="page"><article class="guide-body" id="guideBody"></article></div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="event.stopPropagation();closeLightbox()">✕</button>
+  <button class="lightbox-close" onclick="event.stopPropagation();closeLightbox()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
   <img id="lightbox-img" src="" alt="Property Image" onclick="event.stopPropagation()">
   <div class="lightbox-hint">Tap anywhere to close · Pinch to zoom</div>
 </div>
 
 <div id="page-detail" class="page">
   <div class="detail-gallery" style="position:relative">
-    <button class="detail-back" onclick="showPage('home')">←</button>
-    <img id="d-img" src="" alt="" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/600x260/f5e6e2/c84b31?text=No+Image'">
+    <button class="detail-back" aria-label="Back" onclick="backHome()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <img id="d-img" src="" alt="" onclick="openLightbox(this.src)" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22260%22%20viewBox%3D%220%200%20600%20260%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%28265.3333333333333%2075.11111111111111%29%20scale%282.888888888888889%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%25%22%20y%3D%22179.11111111111111%22%20text-anchor%3D%22middle%22%20font-family%3D%22Mukta%2Csans-serif%22%20font-size%3D%2223.11111111111111%22%20font-weight%3D%22600%22%20fill%3D%22%239e2f17%22%3E%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B%20%E0%A4%A8%E0%A4%BE%E0%A4%B9%E0%A5%80%3C%2Ftext%3E%3C%2Fsvg%3E'">
   </div>
   <div class="detail-content">
     <div class="detail-badges">
@@ -409,16 +539,16 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
     <div class="detail-specs">
       <div class="spec-item"><label>Area</label><span id="d-area">–</span></div>
       <div class="spec-item"><label>Type</label><span id="d-type">–</span></div>
-      <div class="spec-item"><label>📍 Location</label><span id="d-loc">–</span></div>
-      <div class="spec-item"><label>📅 Posted</label><span id="d-date">–</span></div>
+      <div class="spec-item"><label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Location</label><span id="d-loc">–</span></div>
+      <div class="spec-item"><label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-date"/></svg> Posted</label><span id="d-date">–</span></div>
     </div>
     <div class="detail-section-title">वर्णन | Description</div>
     <div class="detail-desc" id="d-desc">–</div>
-    <div class="detail-section-title">📍 Location</div>
-    <div id="d-map-wrap" class="detail-map">📍 Paratwada / Achalpur, Amravati</div>
+    <div class="detail-section-title">ठिकाण | Location</div>
+    <div id="d-map-wrap" class="detail-map"></div>
     <div class="detail-section-title">विक्रेता | Seller</div>
     <div class="seller-card">
-      <div class="seller-avatar" id="d-avatar">👤</div>
+      <div class="seller-avatar" id="d-avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></div>
       <div>
         <div style="font-size:15px;font-weight:700" id="d-seller">–</div>
         <div style="font-size:11px;color:var(--muted)" id="d-stype">–</div>
@@ -426,28 +556,28 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
       </div>
     </div>
     <div style="display:flex;gap:10px;margin-bottom:12px;">
-      <button class="btn-call" style="flex:1" onclick="handleCall()">📞 Call Owner</button>
-      <button class="btn-wa" style="flex:1" onclick="handleWA()">💬 WhatsApp</button>
+      <button class="btn-call" style="flex:1" onclick="handleCall()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call</button>
+      <button class="btn-wa" style="flex:1" onclick="handleWA()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</button>
     </div>
     <div style="background:linear-gradient(135deg,#FBF7F5,#F5E6E2);border:1.5px solid var(--brand-light);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
-      <span style="font-size:26px">📣</span>
+      <span style="font-size:26px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-horn"/></svg></span>
       <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:2px">ही जाहिरात Share करा!</div><div style="font-size:11px;color:var(--muted)">WhatsApp Status, Instagram वर share करा</div></div>
-      <button onclick="openShareSheet()" style="background:var(--brand);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0">📤 Share</button>
+      <button onclick="openShareSheet()" style="background:var(--brand);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg> Share</button>
     </div>
   </div>
   <div class="detail-action-bar">
-    <button class="btn-share-sm" id="d-save-btn" onclick="toggleSaveListing()" title="Save">🔖</button>
-    <button class="btn-share-sm" onclick="openShareSheet()" title="Share" style="background:var(--brand-light);border-color:var(--brand);color:var(--brand)">📤</button>
-    <button class="btn-call" style="flex:1.2" onclick="handleCall()">📞 Call Owner</button>
-    <button class="btn-wa" style="flex:1.2" onclick="handleWA()">💬 WhatsApp</button>
+    <button class="btn-share-sm" id="d-save-btn" onclick="toggleSaveListing()" title="Save"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <button class="btn-share-sm" onclick="openShareSheet()" title="Share" style="background:var(--brand-light);border-color:var(--brand);color:var(--brand)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg></button>
+    <button class="btn-call" style="flex:1.2" onclick="handleCall()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call</button>
+    <button class="btn-wa" style="flex:1.2" onclick="handleWA()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</button>
   </div>
 </div>
 
 <div id="page-post" class="page">
   <div style="background:var(--brand);padding:16px;color:#fff">
     <div style="display:flex;align-items:center;gap:10px">
-      <button onclick="showPage('home')" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center">←</button>
-      <div><div style="font-size:18px;font-weight:800">जाहिरात द्या | Post Property</div><div style="font-size:11px;opacity:0.8">Free • Direct Contact • No Broker Fee</div></div>
+      <button onclick="showPage('home')" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div><div style="font-size:18px;font-weight:800">जाहिरात द्या | Post Property</div><div style="font-size:11px;opacity:0.8">Free • Simple • Quick</div></div>
     </div>
   </div>
   <div class="form-wizard">
@@ -459,12 +589,12 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
     </div>
     <div class="form-section active" id="fs-1">
       <div class="form-group">
-        <div class="form-label">मालमत्तेचा प्रकार <span class="req">*</span></div>
+        <div class="form-label">प्रॉपर्टीचा प्रकार <span class="req">*</span></div>
         <div class="cat-select-grid">
-          <div class="cat-select-item active" onclick="selCat(this,'House')"><span class="cat-select-icon">🏠</span><div class="cat-select-label">House / घर</div></div>
-          <div class="cat-select-item" onclick="selCat(this,'Plot')"><span class="cat-select-icon">🌿</span><div class="cat-select-label">Plot / जमीन</div></div>
-          <div class="cat-select-item" onclick="selCat(this,'Farm')"><span class="cat-select-icon">🌾</span><div class="cat-select-label">Farm / शेत</div></div>
-          <div class="cat-select-item" onclick="selCat(this,'Shop')"><span class="cat-select-icon">🏪</span><div class="cat-select-label">Shop / दुकान</div></div>
+          <div class="cat-select-item active" onclick="selCat(this,'House')"><span class="cat-select-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><div class="cat-select-label">House / घर</div></div>
+          <div class="cat-select-item" onclick="selCat(this,'Plot')"><span class="cat-select-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plot"/></svg></span><div class="cat-select-label">Plot / जमीन</div></div>
+          <div class="cat-select-item" onclick="selCat(this,'Farm')"><span class="cat-select-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-farm"/></svg></span><div class="cat-select-label">Farm / शेत</div></div>
+          <div class="cat-select-item" onclick="selCat(this,'Shop')"><span class="cat-select-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg></span><div class="cat-select-label">Shop / दुकान</div></div>
         </div>
       </div>
       <div class="form-group">
@@ -472,11 +602,11 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
         <div style="display:flex;gap:10px">
           <label style="flex:1;display:flex;align-items:center;gap:8px;padding:12px;border:2px solid var(--brand);border-radius:10px;cursor:pointer;background:var(--brand-light)">
             <input type="radio" name="ptype" value="Owner" checked style="accent-color:var(--brand)">
-            <div><div style="font-weight:700;font-size:13px">🏡 Owner / मालक</div></div>
+            <div><div style="font-weight:700;font-size:13px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg> Owner / मालक</div></div>
           </label>
           <label style="flex:1;display:flex;align-items:center;gap:8px;padding:12px;border:2px solid var(--border);border-radius:10px;cursor:pointer">
             <input type="radio" name="ptype" value="Broker" style="accent-color:var(--brand)">
-            <div><div style="font-weight:700;font-size:13px">🤝 Broker / दलाल</div></div>
+            <div><div style="font-weight:700;font-size:13px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-case"/></svg> Broker / दलाल</div></div>
           </label>
         </div>
       </div>
@@ -494,7 +624,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
         </div>
         <div class="form-group">
           <label class="form-label">Area / क्षेत्रफळ</label>
-          <input class="form-input" type="text" id="f-area" maxlength="30" placeholder="1500 sqft">
+          <div class="area-row"><input class="form-input" type="number" id="f-area" min="0" step="any" inputmode="decimal" placeholder="1500"><select class="form-select" id="f-unit" aria-label="Unit"><option value="sqft">चौ. फूट / sq ft</option><option value="acre">एकर / acre</option><option value="guntha">गुंठे / guntha</option><option value="hectare">हेक्टर / hectare</option></select></div>
         </div>
       </div>
       <div class="form-row">
@@ -512,14 +642,28 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
           </select>
         </div>
       </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="pf-d">जिल्हा / District <span class="req">*</span></label>
+          <select class="form-select" id="pf-d" onchange="fillTalukas('pf-t',this.value,'choose')"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pf-t">तालुका / Taluka</label>
+          <select class="form-select" id="pf-t"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pf-pin">पिन कोड / PIN code <span class="hint">(जवळच्या शोधात जाहिरात दिसण्यासाठी)</span></label>
+        <input class="form-input" type="text" id="pf-pin" inputmode="numeric" maxlength="6" placeholder="444601" oninput="this.value=this.value.replace(/\D/g,'')">
+      </div>
       <div class="form-group">
         <label class="form-label">Location / पत्ता <span class="req">*</span></label>
-        <input class="form-input" type="text" id="f-loc" maxlength="120" placeholder="गाव/परिसर, उदा: Civil Lines, Amravati">
+        <input class="form-input" type="text" id="f-loc" maxlength="120" placeholder="गाव, परिसर, जवळची खूण">
       </div>
       <div class="form-group">
         <label class="form-label">Google Maps Link <span class="hint">(optional — exact location साठी)</span></label>
         <input class="form-input" type="url" id="f-maps" placeholder="https://maps.app.goo.gl/...">
-        <div style="font-size:11px;color:var(--muted);margin-top:5px">📱 Google Maps उघडा → Share → Copy Link → येथे paste करा</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Google Maps उघडा → Share → Copy Link → येथे paste करा</div>
       </div>
       <div class="form-group">
         <label class="form-label">Description / वर्णन</label>
@@ -532,23 +676,23 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
       <div class="form-group">
         <label class="form-label">फोटो <span class="hint">(max 5, optional)</span></label>
         <div class="photo-upload-area" onclick="document.getElementById('photoInput').click()">
-          <div style="font-size:40px;margin-bottom:8px">📷</div>
+          <div style="font-size:40px;margin-bottom:8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg></div>
           <div style="font-weight:700;color:var(--dark)">फोटो निवडा / Take Photo</div>
           <div style="font-size:12px;color:var(--muted);margin-top:4px">JPG/PNG • Auto compressed</div>
         </div>
         <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotos(this)">
         <div class="photo-preview" id="photoPreview"></div>
       </div>
-      <div class="info-box info-blue">💡 दिवसाच्या उजेडात काढलेले स्पष्ट फोटो जास्त buyers आकर्षित करतात!</div>
+      <div class="info-box info-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg> दिवसाच्या उजेडात काढलेले स्पष्ट फोटो जास्त buyers आकर्षित करतात!</div>
       <button class="btn-next" onclick="goStep(4)">पुढे जा | Next →</button>
       <button class="btn-prev" onclick="goStep(2)">← मागे</button>
     </div>
     <div class="form-section" id="fs-4">
       <div id="fs4-nologin" style="display:none;text-align:center;padding:24px 0">
-        <div style="font-size:44px;margin-bottom:12px">🔐</div>
+        <div style="font-size:44px;margin-bottom:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></div>
         <div style="font-size:16px;font-weight:800;margin-bottom:8px">Submit करण्यापूर्वी Login करा</div>
         <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Email OTP ने verify करा — Free</div>
-        <button class="btn-next" onclick="openLoginModal()">👤 Login / Sign Up</button>
+        <button class="btn-next" onclick="openLoginModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg> Login / Sign Up</button>
         <button class="btn-prev" onclick="goStep(3)">← मागे</button>
       </div>
       <div id="fs4-form">
@@ -564,8 +708,8 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
             <input class="form-input" type="tel" id="f-phone" placeholder="9876543210" maxlength="10">
           </div>
         </div>
-        <div class="info-box info-orange">🔒 Email फक्त account साठी. Phone number buyers ला दिसेल.</div>
-        <button class="btn-submit" id="submitBtn" onclick="submitListing()">🎉 जाहिरात सबमिट करा</button>
+        <div class="info-box info-orange"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg> Email फक्त account साठी. Phone number buyers ला दिसेल.</div>
+        <button class="btn-submit" id="submitBtn" onclick="submitListing()">जाहिरात सबमिट करा</button>
         <button class="btn-prev" onclick="goStep(3)">← मागे</button>
       </div>
     </div>
@@ -574,7 +718,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 
 <div id="page-dash" class="page">
   <div class="dash-header">
-    <div style="font-size:13px;opacity:0.8">नमस्कार 👋</div>
+    <div style="font-size:13px;opacity:0.8">नमस्कार</div>
     <div style="font-size:19px;font-weight:800" id="dash-name">–</div>
     <div style="font-size:11px;opacity:0.7;margin-top:2px" id="dash-email">–</div>
     <div class="dash-stats-row">
@@ -584,10 +728,10 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
     </div>
   </div>
   <div id="dash-nologin" style="padding:32px 16px;text-align:center;display:none">
-    <div style="font-size:50px;margin-bottom:12px">🔐</div>
+    <div style="font-size:50px;margin-bottom:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></div>
     <div style="font-size:17px;font-weight:800;margin-bottom:8px;color:var(--dark)">Login करा</div>
     <div style="font-size:13px;color:var(--muted);margin-bottom:20px">आपल्या जाहिराती पाहण्यासाठी</div>
-    <button class="btn-next" onclick="openLoginModal()">👤 Login / Create Account</button>
+    <button class="btn-next" onclick="openLoginModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg> Login / Create Account</button>
   </div>
   <div id="dash-content" style="display:none">
     <div class="dash-tabs">
@@ -607,7 +751,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
     </div>
     <div id="dt-p" style="display:none;padding:16px">
       <div style="text-align:center;padding:20px 0">
-        <div style="font-size:60px;margin-bottom:8px">👤</div>
+        <div style="font-size:60px;margin-bottom:8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></div>
         <div style="font-size:18px;font-weight:800" id="p-name">–</div>
         <div style="font-size:13px;color:var(--muted)" id="p-email">–</div>
       </div>
@@ -618,8 +762,8 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 
 <div id="page-admin" class="page">
   <div style="background:var(--dark);padding:16px;color:#fff;display:flex;align-items:center;gap:10px">
-    <button onclick="showPage('home')" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center">←</button>
-    <div><div style="font-size:18px;font-weight:800">🛡️ Admin Panel</div><div style="font-size:11px;opacity:0.7">Listing Review & Management</div></div>
+    <button onclick="showPage('home')" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <div><div style="font-size:18px;font-weight:800"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg> Admin Panel</div><div style="font-size:11px;opacity:0.7">Listing Review & Management</div></div>
   </div>
   <div id="admin-login" style="padding:24px 16px">
     <div style="font-size:15px;font-weight:700;margin-bottom:16px">Admin Password</div>
@@ -628,7 +772,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
   </div>
   <div id="admin-content" style="display:none;padding-top:12px">
     <div style="padding:0 16px 12px;display:flex;gap:8px;overflow-x:auto">
-      <button class="filter-chip active" id="at-p" onclick="loadAdminTab('pending',this)">⏳ Pending</button>
+      <button class="filter-chip active" id="at-p" onclick="loadAdminTab('pending',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Pending</button>
       <button class="filter-chip" id="at-a" onclick="loadAdminTab('approved',this)">✓ Approved</button>
       <button class="filter-chip" id="at-r" onclick="loadAdminTab('rejected',this)">✗ Rejected</button>
       <button class="filter-chip" id="at-all" onclick="loadAdminTab('all',this)">All</button>
@@ -639,38 +783,38 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 
 <div id="page-success" class="page">
   <div class="success-screen">
-    <div class="success-icon">🎉</div>
+    <div class="success-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg></div>
     <div class="success-title">जाहिरात सबमिट झाली!</div>
     <div class="success-sub">Admin 24 तासांत Review करेल.<br>मंजूर झाल्यावर Live होईल.</div>
     <div style="background:var(--brand-light);border-radius:12px;padding:14px;margin-top:16px;width:100%;max-width:320px">
-      <div style="font-size:13px;font-weight:700;color:var(--brand);margin-bottom:6px">📣 मित्रांना Share करा!</div>
-      <button style="width:100%;margin-top:6px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit" onclick="window.open('https://wa.me/?text='+encodeURIComponent('मालमत्ता खरेदी-विक्री: https://vidarbhproperties.in'),'_blank')">💬 WhatsApp Share</button>
+      <div style="font-size:13px;font-weight:700;color:var(--brand);margin-bottom:6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-horn"/></svg> मित्रांना Share करा!</div>
+      <button style="width:100%;margin-top:6px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit" onclick="window.open('https://wa.me/?text='+encodeURIComponent('मालमत्ता खरेदी-विक्री: https://vidarbhproperties.in'),'_blank')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp Share</button>
     </div>
-    <button class="btn-home" onclick="showPage('home')">🏡 Home</button>
+    <button class="btn-home" onclick="showPage('home')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg> Home</button>
   </div>
 </div>
 
 <div id="page-saved" class="page">
   <div style="background:var(--brand);padding:16px;color:#fff;display:flex;align-items:center;gap:10px">
-    <div style="font-size:18px;font-weight:800">🔖 Saved Listings</div>
+    <div style="font-size:18px;font-weight:800"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg> Saved Listings</div>
     <div style="font-size:12px;opacity:0.8;margin-left:auto" id="saved-count">0 saved</div>
     <button onclick="showPage('home')" style="background:rgba(255,255,255,0.2);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">+ Browse</button>
   </div>
   <div id="savedGrid" style="padding:16px;padding-bottom:90px"></div>
 </div>
 <div class="bottom-nav" id="bottomNav">
-  <button class="bn-item active" id="bn-home" onclick="showPage('home')"><span class="bn-icon">🏡</span><span class="bn-label">Home</span></button>
-  <button class="bn-item" onclick="showPage('home');setTimeout(()=>document.getElementById('searchInput').focus(),200)"><span class="bn-icon">🔍</span><span class="bn-label">शोधा</span></button>
-  <button class="bn-item post" onclick="checkLoginPost()"><span class="bn-icon">➕</span><span class="bn-label">Post</span></button>
-  <button class="bn-item" id="bn-saved" onclick="showPage('saved')"><span class="bn-icon">🔖</span><span class="bn-label">Saved</span></button>
-  <button class="bn-item" id="bn-dash" onclick="showPage('dash')"><span class="bn-icon">👤</span><span class="bn-label">My Ads</span></button>
+  <button class="bn-item active" id="bn-home" onclick="showPage('home')"><span class="bn-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span class="bn-label">Home</span></button>
+  <button class="bn-item" onclick="showPage('home');setTimeout(()=>document.getElementById('searchInput').focus(),200)"><span class="bn-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span><span class="bn-label">Search</span></button>
+  <button class="bn-item post" onclick="checkLoginPost()"><span class="bn-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="bn-label">Post</span></button>
+  <button class="bn-item" id="bn-saved" onclick="showPage('saved')"><span class="bn-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="bn-label">Saved</span></button>
+  <button class="bn-item" id="bn-dash" onclick="showPage('dash')"><span class="bn-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span><span class="bn-label">My Ads</span></button>
 </div>
 
 <!-- SHARE SHEET -->
 <div class="sheet-overlay" id="shareSheet" onclick="if(event.target===this)closeShareSheet()">
   <div class="sheet" style="max-width:480px">
     <div class="sheet-handle"></div>
-    <div style="font-size:16px;font-weight:800;margin-bottom:4px;color:var(--dark)">📤 Property Share करा</div>
+    <div style="font-size:16px;font-weight:800;margin-bottom:4px;color:var(--dark)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg> Property Share करा</div>
     <div style="font-size:12px;color:var(--muted);margin-bottom:14px">Friends आणि Family ला पाठवा</div>
     <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
       <img id="share-prev-img" src="" alt="" style="width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#f0e8e4">
@@ -681,10 +825,10 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <button style="background:#25D366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('whatsapp')">💬 WhatsApp</button>
-      <button style="background:#1877F2;color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('facebook')">📘 Facebook</button>
-      <button style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('instagram')">📸 Instagram</button>
-      <button style="background:var(--bg);color:var(--dark);border:1.5px solid var(--border);border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('copy')">🔗 Link Copy</button>
+      <button style="background:#25D366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('whatsapp')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</button>
+      <button style="background:#1877F2;color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('facebook')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fb"/></svg> Facebook</button>
+      <button style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('instagram')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg> Instagram</button>
+      <button style="background:var(--bg);color:var(--dark);border:1.5px solid var(--border);border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('copy')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg> Link Copy</button>
     </div>
     <button style="width:100%;background:var(--brand);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit" onclick="shareVia('native')">↗ More Options</button>
   </div>
@@ -693,7 +837,7 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 <div class="sheet-overlay" id="filterSheet" onclick="if(event.target===this)closeSheet()">
   <div class="sheet">
     <div class="sheet-handle"></div>
-    <div style="font-size:16px;font-weight:800;margin-bottom:14px">⚙️ Filter करा</div>
+    <div style="font-size:16px;font-weight:800;margin-bottom:14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"/></svg> Filter करा</div>
     <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
       <input type="checkbox" id="fo-owner" style="width:18px;height:18px;accent-color:var(--brand)">
       <span style="font-size:14px;font-weight:600">फक्त मालक (Owner Only)</span>
@@ -717,14 +861,8 @@ nav{background:var(--white);border-bottom:2px solid var(--brand);position:sticky
 
 <script>
 /*
- * 🚨 CRITICAL SECURITY NOTICE:
- * Client-side admin verification (using ADMIN_HASH below) is NOT secure.
- * Because the Supabase Anon key is public, ANYONE can bypass this HTML page
- * and query your database directly. You MUST enforce Row Level Security (RLS)
- * in your Supabase SQL editor to protect the 'properties' table:
- * * CREATE POLICY "Admin Full Access" ON properties FOR ALL USING (
- * auth.jwt() ->> 'email' = 'YOUR_ADMIN_EMAIL@GMAIL.COM'
- * );
+ * SB_ANON is public by design. Private actions (phone numbers, posting, deleting, admin) go through the
+ * vp-api function on the server, and the database rules let visitors read approved listings only.
  */
 
 // ═══════════════════════════════════════
@@ -734,10 +872,29 @@ const SB_URL  = 'https://vfsyuhjuzoslhjpqpcju.supabase.co';
 const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmc3l1aGp1em9zbGhqcHFwY2p1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxNzEyMTAsImV4cCI6MjA5MTc0NzIxMH0._0g71VyYHLFaY4TRsFiKUhpXHMgQRLIM47seYRrid2s';
 
 
-const ADMIN_HASH = '01dec783763957284afdbba53ec2638daf34e98187bf9072f2c4d1f05a5816ee'; 
 const EDGE    = `${SB_URL}/functions/v1/send-otp`;
 
 const sb = supabase.createClient(SB_URL, SB_ANON);
+// Columns a visitor may read. Phone and email are not among them.
+const PUB = 'id,title,category,price,area,bedrooms,location,desc,seller,seller_type,verified,img,badge,badge_class,created_at,status,maps_url,views';
+let adminToken = '';
+
+async function api(action, body={}) {
+  const isAdmin = action.startsWith('admin');
+  let r;
+  try {
+    r = await fetch(`${SB_URL}/functions/v1/vp-api`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SB_ANON, 'apikey': SB_ANON },
+      body: JSON.stringify({ action, token: isAdmin ? adminToken : curUser?.token, ...body })
+    });
+  } catch(e) { throw new Error('सर्व्हरशी संपर्क होत नाही. थोड्या वेळाने प्रयत्न करा.'); }
+  const j = await r.json().catch(()=>({}));
+  if (r.status===401 && isAdmin) { adminToken=''; document.getElementById('admin-login').style.display='block'; document.getElementById('admin-content').style.display='none'; }
+  if (r.status===401 && !isAdmin && curUser) { curUser=null; localStorage.removeItem('vp_user'); updateNavBtn(); updateDashUI(); openLoginModal(); }
+  if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
+  return j;
+}
 
 // ═══════════════════════════════════════
 //  STATE
@@ -746,7 +903,7 @@ let lang='mr', activeCat='all', pMin=0, pMax=9e9;
 let bhkF='', ownerOnly=false, verOnly=false;
 let curL=null, curUser=null, selCatV='House';
 let photoFiles=[], pageOff=0, srchTimer=null;
-const PG=10;
+const PG=9; // listings on one page
 
 // ═══════════════════════════════════════
 //  INIT
@@ -758,7 +915,7 @@ async function init() {
       const u = JSON.parse(saved);
       const age = Date.now() - (u.loginTime || 0);
       const maxAge = 30 * 24 * 60 * 60 * 1000; 
-      if (u.email && u.sessionToken && age < maxAge) {
+      if (u.email && u.token && age < maxAge) {
         curUser = u;
         updateNavBtn();
       } else {
@@ -766,7 +923,7 @@ async function init() {
       }
     } catch(e){ localStorage.removeItem('vp_user'); }
   }
-  try { await Promise.all([loadListings(true), loadStats()]); } catch(e){}
+  try { await Promise.race([Promise.all([loadListings(true), loadStats()]), new Promise(r=>setTimeout(r,4000))]); } catch(e){}
   document.getElementById('loadingOverlay').style.display='none';
 }
 
@@ -787,13 +944,7 @@ async function sendOTPvia(email) {
 }
 
 async function verifyOTP(email, token) {
-  const r = await fetch(EDGE + '?action=verify', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SB_ANON },
-    body: JSON.stringify({ email, otp: token })
-  });
-  const j = await r.json();
-  return r.ok && j.valid === true;
+  return (await api('login', { email, otp: token })).token;
 }
 
 // ═══════════════════════════════════════
@@ -812,6 +963,7 @@ function openLoginModal() {
     setTimeout(()=>document.getElementById('lm-email').focus(),200);
   }
   document.getElementById('loginOverlay').classList.add('open');
+  layerOpened();
 }
 
 function showLmStep(n) {
@@ -822,36 +974,36 @@ function showLmStep(n) {
 
 async function sendLoginOTP() {
   const email = document.getElementById('lm-email').value.trim().toLowerCase();
-  if (!email||!email.includes('@')) { showToast('⚠️ Valid email enter करा'); return; }
+  if (!email||!email.includes('@')) { showToast('Valid email enter करा'); return; }
   const btn=document.getElementById('lmBtn');
-  btn.disabled=true; btn.textContent='📧 Sending...';
+  btn.disabled=true; btn.textContent='Sending...';
   try {
     await sendOTPvia(email);
     pendingEmail=email;
     showLmStep(2);
     document.querySelectorAll('#lm-otp .otp-input').forEach(i=>i.value='');
     setTimeout(()=>document.querySelector('#lm-otp .otp-input')?.focus(),100);
-    showToast('✅ OTP Gmail वर पाठवला!');
+    showToast('OTP Gmail वर पाठवला!');
   } catch(e) {
-    showToast('⚠️ '+e.message);
+    showToast(''+e.message);
   }
-  btn.disabled=false; btn.textContent='📧 OTP पाठवा';
+  btn.disabled=false; btn.textContent='OTP पाठवा';
 }
 
 async function verifyLoginOTP() {
   const token=Array.from(document.querySelectorAll('#lm-otp .otp-input')).map(i=>i.value).join('');
-  if (token.length<6) { showToast('⚠️ 6-digit OTP enter करा'); return; }
-  const ok=await verifyOTP(pendingEmail,token);
-  if (!ok) { showToast('⚠️ Wrong or expired OTP! Resend करा.'); return; }
-  const sessionToken = crypto.randomUUID ? crypto.randomUUID() : (Math.random().toString(36)+Date.now().toString(36));
-  curUser={email:pendingEmail, id:pendingEmail, sessionToken, loginTime: Date.now()};
+  if (token.length<6) { showToast('6-digit OTP enter करा'); return; }
+  let ok; try { ok=await verifyOTP(pendingEmail,token); } catch(e) { showToast(''+e.message); return; }
+  if (!ok) { showToast('Wrong or expired OTP! Resend करा.'); return; }
+  curUser={email:pendingEmail, id:pendingEmail, token:ok, loginTime: Date.now()};
   localStorage.setItem('vp_user',JSON.stringify(curUser));
   updateNavBtn(); updateDashUI();
   showLmStep(3);
   document.getElementById('lm-show-email').textContent=curUser.email;
   document.getElementById('lmTitle').textContent='My Account';
-  showToast('✅ Login successful! Welcome 🎉');
+  showToast('Login successful! Welcome');
   recordUser(pendingEmail).catch(()=>{});
+  if(document.getElementById('page-post').classList.contains('active')&&document.getElementById('fs-4').classList.contains('active')){closeModal('loginOverlay');goStep(4);}
 }
 
 async function recordUser(email) {
@@ -882,7 +1034,7 @@ function updateNavBtn() {
     btn.classList.add('logged-in'); icon.textContent='✓';
     text.textContent=(curUser.email||'Me').split('@')[0].slice(0,10);
   } else {
-    btn.classList.remove('logged-in'); icon.textContent='👤'; text.textContent='Login';
+    btn.classList.remove('logged-in'); icon.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>'; text.textContent='Login';
   }
 }
 
@@ -891,8 +1043,8 @@ function updateNavBtn() {
 // ═══════════════════════════════════════
 async function loadStats() {
   const [{count:t},{count:v}] = await Promise.all([
-    sb.from('properties').select('*',{count:'exact',head:true}).eq('status','approved'),
-    sb.from('properties').select('*',{count:'exact',head:true}).eq('status','approved').eq('verified',true)
+    sb.from('properties').select('id',{count:'exact',head:true}).eq('status','approved'),
+    sb.from('properties').select('id',{count:'exact',head:true}).eq('status','approved').eq('verified',true)
   ]);
   document.getElementById('stat-total').textContent=(t||0)+'+';
   document.getElementById('stat-verified').textContent=v||0;
@@ -904,12 +1056,16 @@ async function loadStats() {
 const listingStore = {};
 
 async function loadListings(reset=false) {
-  if(reset){pageOff=0; document.getElementById('listingsGrid').innerHTML=skels();}
-  const raw=document.getElementById('searchInput').value.trim();
-  let qry=sb.from('properties').select('*').eq('status','approved')
+  const my=++loadSeq;
+  if(reset)pageOff=0;
+  document.getElementById('listingsGrid').innerHTML=skels();
+  let raw=document.getElementById('searchInput').value.replace(/[,()%*"\\]/g,' ').replace(/\s+/g,' ').trim();
+  if(/^\d{6}$/.test(raw)){document.getElementById('searchInput').value='';document.getElementById('pl-pin').value=raw;document.getElementById('pl-d').value='';fillTalukas('pl-t','','allTal');raw='';}
+  const byPlace=placeOn();
+  let qry=sb.from('properties').select(PUB,{count:'exact'}).eq('status','approved')
     .gte('price',pMin).lte('price',pMax)
-    .order('created_at',{ascending:false})
-    .range(pageOff,pageOff+PG-1);
+    .order('created_at',{ascending:false}).order('id')
+    .range(byPlace?0:pageOff,byPlace?999:pageOff+PG-1);
   if(activeCat!=='all') qry=qry.eq('category',activeCat);
   if(bhkF) qry=qry.eq('bedrooms',bhkF);
   if(ownerOnly) qry=qry.eq('seller_type','Owner');
@@ -926,47 +1082,53 @@ async function loadListings(reset=false) {
     ]);
     qry = qry.or(clauses.join(','));
   }
-  const {data,error}=await qry;
-  if(error){showToast('⚠️ Error loading');return;}
+  let {data,error,count}=byPlace&&!reset?{data:null}:await qry;
+  if(my!==loadSeq) return;
+  if(error&&pageOff>0) return loadListings(true); // that page no longer exists
+  if(error){
+    document.getElementById('placeNote').hidden=true;
+    document.getElementById('loadMoreWrap').style.display='none';
+    document.getElementById('listingsGrid').innerHTML='<div style="text-align:center;padding:40px 16px;color:var(--muted);grid-column:1/-1;width:100%"><div style="font-weight:700">जाहिराती लोड झाल्या नाहीत. थोड्या वेळाने प्रयत्न करा.</div><button class="btn-prev" style="max-width:240px" onclick="loadListings(true);loadStats()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> पुन्हा प्रयत्न करा</button></div>';
+    showToast('Error loading');return;}
+  if(byPlace){if(reset) placeRows=placeFilter(data||[]);data=placeRows.slice(pageOff,pageOff+PG);count=placeRows.length;}
+  if(reset) placeNote(placeRows.length);
   const grid=document.getElementById('listingsGrid');
-  if(reset) grid.innerHTML='';
+  grid.innerHTML='';
   if(!data?.length){
-    if(reset) grid.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);grid-column:1/-1;width:100%"><div style="font-size:40px">🔍</div><div style="font-weight:700;margin-top:8px">कोणतीही जाहिरात आढळली नाही</div></div>';
+    grid.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);grid-column:1/-1;width:100%"><div style="font-size:40px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></div><div style="font-weight:700;margin-top:8px">कोणतीही जाहिरात आढळली नाही</div></div>';
     document.getElementById('loadMoreWrap').style.display='none'; return;
   }
   data.forEach((l,i)=>{ listingStore[l.id]=l; const d=document.createElement('div');d.innerHTML=cardH(l,i);grid.appendChild(d.firstElementChild);});
-  pageOff+=data.length;
-  document.getElementById('loadMoreWrap').style.display=data.length<PG?'none':'block';
+  drawPager(count||0);
 }
-async function loadMore(){await loadListings(false);}
 
 function skels(){return Array(3).fill(0).map(()=>`<div class="skel-card" style="margin-bottom:0"><div class="skel" style="height:180px"></div><div style="padding:14px"><div class="skel" style="height:22px;width:55%;margin-bottom:8px"></div><div class="skel" style="height:15px;width:80%;margin-bottom:10px"></div><div class="skel" style="height:38px"></div></div></div>`).join('');}
 
 function cardH(l,i){
   const p=fp(l.price);
   const imgList = l.img ? l.img.split(',') : [];
-  const img = imgList[0] || 'https://placehold.co/600x180/f5e6e2/c84b31?text=No+Photo';
-  const ago=ta(l.created_at), bc=l.badge_class||'';
+  const img = esc(imgList[0]) || 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22180%22%20viewBox%3D%220%200%20600%20180%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%28276.0%2052.0%29%20scale%282.0%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%25%22%20y%3D%22124.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Mukta%2Csans-serif%22%20font-size%3D%2216.0%22%20font-weight%3D%22600%22%20fill%3D%22%239e2f17%22%3E%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B%20%E0%A4%A8%E0%A4%BE%E0%A4%B9%E0%A5%80%3C%2Ftext%3E%3C%2Fsvg%3E';
+  const ago=ta(l.created_at), bc=esc(l.badge_class);
   
   return `<div class="listing-card" style="animation-delay:${i*.05}s" onclick="openDetail('${l.id}')">
     <div class="card-img-wrap">
-      <img src="${img}" alt="${esc(l.title)}" loading="lazy" onerror="this.src='https://placehold.co/600x180/f5e6e2/c84b31?text=No+Photo'">
+      <img src="${img}" alt="${esc(l.title)}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22180%22%20viewBox%3D%220%200%20600%20180%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%28276.0%2052.0%29%20scale%282.0%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%25%22%20y%3D%22124.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Mukta%2Csans-serif%22%20font-size%3D%2216.0%22%20font-weight%3D%22600%22%20fill%3D%22%239e2f17%22%3E%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B%20%E0%A4%A8%E0%A4%BE%E0%A4%B9%E0%A5%80%3C%2Ftext%3E%3C%2Fsvg%3E'">
       <span class="card-badge ${bc}">${esc(l.badge||l.category)}</span>
-      <button class="card-save" onclick="event.stopPropagation();toggleSaveFromCard('${l.id}',this)">${getSaved().includes(l.id)?'❤️':'🔖'}</button>
+      <button class="card-save" aria-label="Save" onclick="event.stopPropagation();toggleSaveFromCard('${l.id}',this)">${getSaved().includes(l.id)?'<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>'}</button>
     </div>
     <div class="card-body">
       <div class="card-price">${p}</div>
       <div class="card-title">${esc(l.title)}</div>
       <div class="card-meta">
-        ${l.area?`<span class="card-tag">📐 ${esc(l.area)}</span>`:''}
-        ${l.bedrooms?`<span class="card-tag">🛏 ${esc(l.bedrooms)}</span>`:''}
-        <span class="card-tag">${l.seller_type==='Owner'?'🏡 Owner':'🤝 Broker'}</span>
+        ${areaText(l)?`<span class="card-tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-area"/></svg> ${esc(areaText(l))}</span>`:''}
+        ${l.bedrooms?`<span class="card-tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bed"/></svg> ${esc(l.bedrooms)}</span>`:''}
+        <span class="card-tag">${l.seller_type==='Owner'?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg> Owner':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-case"/></svg> Broker'}</span>
         ${l.verified?'<span class="card-tag" style="color:var(--green)">✓ Verified</span>':''}
       </div>
-      <div class="card-loc">📍 ${esc(l.location)}${ago !== '–' ? ' · '+ago : ''}</div>
+      <div class="card-loc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> ${esc(l.location)}${kmText(l)}${ago !== '–' ? ' · '+ago : ''}</div>
       <div class="card-actions">
-        <button class="btn-call" onclick="event.stopPropagation();contactFromCard('call','${l.id}')">📞 Call</button>
-        <button class="btn-wa" onclick="event.stopPropagation();contactFromCard('whatsapp','${l.id}')">💬 WhatsApp</button>
+        <button class="btn-call" onclick="event.stopPropagation();contactFromCard('call','${l.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call</button>
+        <button class="btn-wa" onclick="event.stopPropagation();contactFromCard('whatsapp','${l.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</button>
       </div>
     </div>
   </div>`;
@@ -976,25 +1138,24 @@ function cardH(l,i){
 //  DETAIL
 // ═══════════════════════════════════════
 async function openDetail(id){
+  if(document.getElementById('page-home').classList.contains('active')) homeY=window.scrollY;
   document.getElementById('loadingOverlay').style.display='flex';
-  const {data:l}=await sb.from('properties').select('*').eq('id',id).single();
+  const {data:l}=await sb.from('properties').select(PUB).eq('id',id).single();
   document.getElementById('loadingOverlay').style.display='none';
-  if(!l){showToast('⚠️ Not found');return;}
+  if(!l){showToast('Not found');return;}
   
-  // Trigger view counter and log success/failure to console
-  sb.rpc('increment_view', { property_id: id })
-    .then(() => console.log("✅ View successfully incremented in DB"))
-    .catch(err => console.error("❌ View increment failed:", err));
+  // Count the view
+  api('view', { id }).catch(()=>{});
 
   curL=l; listingStore[l.id]=l; 
   
   const imgList = l.img ? l.img.split(',') : [];
-  document.getElementById('d-img').src=imgList[0] || 'https://placehold.co/600x260/f5e6e2/c84b31?text=No+Image';
+  document.getElementById('d-img').src=imgList[0] || 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22260%22%20viewBox%3D%220%200%20600%20260%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%28265.3333333333333%2075.11111111111111%29%20scale%282.888888888888889%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%25%22%20y%3D%22179.11111111111111%22%20text-anchor%3D%22middle%22%20font-family%3D%22Mukta%2Csans-serif%22%20font-size%3D%2223.11111111111111%22%20font-weight%3D%22600%22%20fill%3D%22%239e2f17%22%3E%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B%20%E0%A4%A8%E0%A4%BE%E0%A4%B9%E0%A5%80%3C%2Ftext%3E%3C%2Fsvg%3E';
   
   document.getElementById('d-price').textContent=fp(l.price);
   document.getElementById('d-title').textContent=l.title;
   document.getElementById('d-cat').textContent=l.category;
-  document.getElementById('d-ver').textContent=l.verified?'✓ Verified':'⏳ Pending';
+  document.getElementById('d-ver').textContent=l.verified?'✓ Verified':'Pending';
   document.getElementById('d-ver').className='d-badge'+(l.verified?' ver':'');
   document.getElementById('d-area').textContent=l.area||'–';
   document.getElementById('d-type').textContent=l.category;
@@ -1002,51 +1163,35 @@ async function openDetail(id){
   document.getElementById('d-date').textContent = l.created_at ? ta(l.created_at) : 'Recently';
   document.getElementById('d-desc').textContent=l.desc||'No description.';
   document.getElementById('d-seller').textContent=l.seller||'–';
-  document.getElementById('d-stype').textContent=l.seller_type||'Owner';
-  document.getElementById('d-sver').textContent=l.verified?'✓ Phone Verified':'Not verified yet';
-  document.getElementById('d-avatar').textContent=l.seller_type==='Broker'?'🤝':'👤';
-
-  const mapWrap = document.getElementById('d-map-wrap');
-  if(l.maps_url && l.maps_url.startsWith('http')){
-    mapWrap.innerHTML = `
-      <a href="${esc(l.maps_url)}" target="_blank" rel="noopener"
-         style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#1976D2;font-weight:700;font-size:14px">
-        <span style="font-size:28px">📍</span>
-        <div>
-          <div>${esc(l.location)}</div>
-          <div style="font-size:12px;font-weight:500;text-decoration:underline">Google Maps वर उघडा →</div>
-        </div>
-      </a>`;
-    mapWrap.style.cursor='pointer';
-  } else {
-    mapWrap.innerHTML='<span style="font-size:14px;font-weight:700;color:#1976D2">📍 '+esc(l.location)+'<br><span style="font-size:11px;font-weight:400;opacity:0.7">Map link available after seller adds it</span></span>';
-  }
+  drawSeller(l);
 
   const saves = getSaved();
-  document.getElementById('d-save-btn').textContent = saves.includes(id) ? '❤️' : '🔖';
+  document.getElementById('d-save-btn').innerHTML=saves.includes(id) ? '<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
   updateOGTags(l);
   showPage('detail');
 }
 
-function handleCall(){if(!curUser){showToast('📞 Call साठी Login करा');openLoginModal();return;}if(curL){logInq(curL.id,'call');const targetPhone = curL.seller_type === 'Broker' ? '7028500604' : curL.phone; callNum(targetPhone,curL.seller);}}
-function handleWA(){if(!curUser){showToast('💬 WhatsApp साठी Login करा');openLoginModal();return;}if(curL){logInq(curL.id,'whatsapp');const targetPhone = curL.seller_type === 'Broker' ? '7028500604' : curL.phone; waNum(targetPhone,curL.title);}}
-function callNum(p,n){showToast(`📞 Calling ${n}...`);setTimeout(()=>{window.location.href=`tel:+91${p}`;},400);}
-function waNum(p,t){const m=encodeURIComponent(`नमस्कार! मला vidarbhproperties.in वर आपली जाहिरात आवडली: "${t}". कृपया अधिक माहिती द्या.`);showToast('💬 Opening...');setTimeout(()=>window.open(`https://wa.me/91${p}?text=${m}`,'_blank'),300);}
-
-function contactFromCard(type, lid){
+function handleCall(){ if(curL) contactSeller('call', curL); else showToast('Listing not found'); }
+function handleWA(){ if(curL) contactSeller('whatsapp', curL); else showToast('Listing not found'); }
+// The number comes from the server, only for a logged-in person. The inquiry is recorded there too.
+async function contactSeller(type, l){
   if(!curUser){
-    showToast(type==='call'?'📞 Call साठी Login करा':'💬 WhatsApp साठी Login करा');
+    showToast(type==='call'?'Call साठी Login करा':'WhatsApp साठी Login करा');
     openLoginModal();
     return;
   }
+  try {
+    const { phone } = await api('contact', { id: l.id, type });
+    if(type==='call') callNum(phone, l.seller); else waNum(phone, l.title);
+  } catch(e) { showToast(''+e.message); }
+}
+function callNum(p,n){showToast(`Calling ${n}...`);setTimeout(()=>{window.location.href=`tel:+91${p}`;},400);}
+function waNum(p,t){const m=encodeURIComponent(`नमस्कार! मला vidarbhproperties.in वर आपली जाहिरात आवडली: "${t}". कृपया अधिक माहिती द्या.`);showToast('Opening...');const u=`https://wa.me/91${p}?text=${m}`;if(!window.open(u,'_blank'))window.location.href=u;}
+
+function contactFromCard(type, lid){
   const l = listingStore[lid];
-  if(!l){ showToast('⚠️ Listing not found'); return; }
-  logInq(lid, type);
-  
-  const targetPhone = l.seller_type === 'Broker' ? '7028500604' : l.phone;
-  
-  if(type==='call') callNum(targetPhone, l.seller);
-  else waNum(targetPhone, l.title);
+  if(!l){ showToast('Listing not found'); return; }
+  contactSeller(type, l);
 }
 
 
@@ -1056,59 +1201,57 @@ function getPropertyURL(id){ return `https://vidarbhproperties.in/#listing-${id}
 function updateOGTags(l){
   const url=getPropertyURL(l.id);
   const title=`${l.title} — ${fp(l.price)} | VidarbhProperties`;
-  const desc=`${l.category} · ${l.area||''} · ${l.location} | विदर्भ प्रॉपर्टीज वर मालमत्ता पहा`;
+  const desc=`${l.category} · ${areaText(l)} · ${l.location} | विदर्भ प्रॉपर्टीज वर मालमत्ता पहा`;
   const imgList=l.img?l.img.split(','):[];
   const image=imgList[0]||'https://vidarbhproperties.in/og-cover.png';
   const set=(id,val)=>{ const el=document.getElementById(id); if(el) el.setAttribute('content',val); };
   set('og-title',title); set('og-desc',desc); set('og-image',image); set('og-url',url);
   set('tw-title',title); set('tw-desc',desc); set('tw-image',image);
   document.title=title;
-  try{ history.replaceState(null,'',`/#listing-${l.id}`); }catch(e){}
 }
 
 function resetOGTags(){
   const def='https://vidarbhproperties.in';
   const set=(id,val)=>{ const el=document.getElementById(id); if(el) el.setAttribute('content',val); };
   set('og-title','Vidarbh Properties | विदर्भ प्रॉपर्टीज');
-  set('og-desc','महाराष्ट्र / विदर्भ मधील जमीन, घर, शेत, दुकान — थेट मालकाशी संपर्क');
+  set('og-desc','महाराष्ट्र / विदर्भ मधील जमीन, घर, शेत, दुकान — एकाच ठिकाणी');
   set('og-image',def+'/og-cover.png'); set('og-url',def);
   set('tw-title','Vidarbh Properties'); set('tw-desc','महाराष्ट्र / विदर्भ मधील मालमत्ता');
   set('tw-image',def+'/og-cover.png');
   document.title='Vidarbh Properties | विदर्भ प्रॉपर्टीज';
-  try{ history.replaceState(null,'','/'); }catch(e){}
 }
 
 function openShareSheet(){
   if(!curL) return;
   const url=getPropertyURL(curL.id);
   const imgList=curL.img?curL.img.split(','):[];
-  document.getElementById('share-prev-img').src=imgList[0]||'https://placehold.co/52x52/f5e6e2/c84b31?text=VP';
+  document.getElementById('share-prev-img').src=imgList[0]||'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%2812.799999999999999%2012.799999999999999%29%20scale%281.1%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E';
   document.getElementById('share-prev-title').textContent=curL.title;
   document.getElementById('share-prev-price').textContent=fp(curL.price);
   document.getElementById('share-prev-link').textContent=url;
   document.getElementById('shareSheet').classList.add('open');
+  layerOpened();
 }
-function closeShareSheet(){ document.getElementById('shareSheet').classList.remove('open'); }
+function closeShareSheet(){ document.getElementById('shareSheet').classList.remove('open'); layerClosed(); }
 
 function shareVia(platform){
   if(!curL) return;
   const url=getPropertyURL(curL.id);
   const title=`${curL.title} — ${fp(curL.price)}`;
-  const text=`🏡 *${curL.title}*\n💰 किंमत: *${fp(curL.price)}*\n📍 ${curL.location}\n\n👇 *थेट मालकाशी संपर्क करण्यासाठी link उघडा:*\n${url}\n\n📞 Call व WhatsApp option link मध्ये available आहे`;
+  const text=`🏡 *${curL.title}*\n💰 किंमत: *${fp(curL.price)}*\n📍 ${curL.location}\n\n👇 *माहिती आणि संपर्कासाठी link उघडा:*\n${url}\n\n📞 Call व WhatsApp option link मध्ये available आहे`;
   closeShareSheet();
   switch(platform){
     case 'whatsapp': window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank'); break;
     case 'facebook': window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,'_blank'); break;
-    case 'instagram': navigator.clipboard?.writeText(url).then(()=>showToast('📋 Link copied! Instagram Story मध्ये paste करा')).catch(()=>showToast('Link: '+url)); break;
-    case 'copy': navigator.clipboard?.writeText(url).then(()=>showToast('✅ Link copied!')).catch(()=>showToast('Link: '+url)); break;
+    case 'instagram': navigator.clipboard?.writeText(url).then(()=>showToast('Link copied! Instagram Story मध्ये paste करा')).catch(()=>showToast('Link: '+url)); break;
+    case 'copy': navigator.clipboard?.writeText(url).then(()=>showToast('Link copied!')).catch(()=>showToast('Link: '+url)); break;
     default:
       if(navigator.share) navigator.share({title,text:`${curL.location} | ${fp(curL.price)}`,url}).catch(()=>{});
-      else { navigator.clipboard?.writeText(url); showToast('🔗 Link copied!'); }
+      else { navigator.clipboard?.writeText(url); showToast('Link copied!'); }
   }
 }
 
 function shareLink(){ openShareSheet(); }
-async function logInq(lid,type){try{await sb.from('inquiries').insert({listing_id:lid,contact_type:type,user_phone:curUser?.email||'anon'});}catch(e){}}
 
 // ── SAVED LISTINGS (localStorage) ──
 function getSaved(){ try{ return JSON.parse(localStorage.getItem('vp_saved')||'[]'); }catch(e){ return []; } }
@@ -1120,24 +1263,8 @@ async function loadMyInquiries() {
   grid.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">लोड होत आहे...</div>';
   
   try {
-    // Get the properties owned by this user
-    const { data: myProps, error: propErr } = await sb.from('properties').select('id, title').eq('user_email', curUser.email).order('created_at', {ascending: false}).eq('user_email', curUser.email).limit(50);
-    if (propErr) throw new Error("Properties fetch failed: " + propErr.message);
-    
-    if (!myProps || myProps.length === 0) {
-      document.getElementById('ds-i').textContent = '0';
-      grid.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">अजून कोणतीही Inquiry नाही</div>';
-      return;
-    }
+    const { mine: myProps, rows: inqs } = await api('inquiries');
 
-    const propIds = myProps.map(p => p.id);
-    
-    // Fetch inquiries for those properties
-    const { data: inqs, error: inqErr } = await sb.from('inquiries').select('*').in('listing_id', propIds).order('created_at', {ascending: false});
-    if (inqErr) throw new Error("Inquiries fetch failed: " + inqErr.message);
-    
-    console.log("✅ Successfully fetched inquiries:", inqs);
-    
     // Update the counter on the dashboard
     document.getElementById('ds-i').textContent = inqs?.length || 0;
 
@@ -1163,7 +1290,7 @@ async function loadMyInquiries() {
           </div>
 
           <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-weight:600;color:var(--dark);">${iq.contact_type === 'call' ? '📞 Phone Call' : '💬 WhatsApp'}</span>
+            <span style="font-weight:600;color:var(--dark);">${iq.contact_type === 'call' ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Phone Call' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp'}</span>
             <span>${ta(iq.created_at)}</span>
           </div>
         </div>
@@ -1171,7 +1298,7 @@ async function loadMyInquiries() {
     }).join('');
   } catch (err) {
     console.error("❌ Dashboard Inquiry Error:", err);
-    grid.innerHTML = `<div style="padding:20px;text-align:center;color:red;font-size:12px">${err.message}</div>`;
+    grid.innerHTML = `<div style="padding:20px;text-align:center;color:red;font-size:12px">${esc(err.message)}</div>`;
   }
 }
 
@@ -1181,13 +1308,13 @@ function toggleSaveFromCard(id, btn){
   if(idx === -1){
     saves.push(id);
     setSaved(saves);
-    btn.textContent='❤️';
-    showToast('❤️ Saved!');
+    btn.innerHTML='<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
+    showToast('Saved!');
   } else {
     saves.splice(idx,1);
     setSaved(saves);
-    btn.textContent='🔖';
-    showToast('🔖 Removed from saved');
+    btn.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
+    showToast('Removed from saved');
   }
 }
 
@@ -1198,13 +1325,13 @@ function toggleSaveListing(){
   if(idx === -1){
     saves.push(curL.id);
     setSaved(saves);
-    document.getElementById('d-save-btn').textContent='❤️';
-    showToast('❤️ Saved!');
+    document.getElementById('d-save-btn').innerHTML='<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
+    showToast('Saved!');
   } else {
     saves.splice(idx,1);
     setSaved(saves);
-    document.getElementById('d-save-btn').textContent='🔖';
-    showToast('🔖 Removed from saved');
+    document.getElementById('d-save-btn').innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
+    showToast('Removed from saved');
   }
 }
 
@@ -1213,12 +1340,12 @@ async function renderSavedPage(){
   const grid = document.getElementById('savedGrid');
   document.getElementById('saved-count').textContent = saves.length + ' saved';
   if(!saves.length){
-    grid.innerHTML = `<div class="saved-empty"><div style="font-size:48px;margin-bottom:12px">🔖</div><div style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:8px">No saved listings yet</div><div style="font-size:13px">Listings वर ❤️ tap करा to save</div></div>`;
+    grid.innerHTML = `<div class="saved-empty"><div style="font-size:48px;margin-bottom:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></div><div style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:8px">No saved listings yet</div><div style="font-size:13px">Tap <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg> on a listing to save it</div></div>`;
     return;
   }
   grid.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px">Loading...</div>';
-  const {data} = await sb.from('properties').select('*').in('id', saves);
-  if(!data?.length){ grid.innerHTML='<div class="saved-empty"><div style="font-size:48px">😕</div><div style="margin-top:8px;font-weight:700">Listings not found</div></div>'; return; }
+  const {data} = await sb.from('properties').select(PUB).in('id', saves);
+  if(!data?.length){ grid.innerHTML='<div class="saved-empty"><div style="font-size:48px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></div><div style="margin-top:8px;font-weight:700">Listings not found</div></div>'; return; }
   const tmp = document.createElement('div');
   tmp.className = 'listings-grid';
   data.forEach((l,i)=>{ const d=document.createElement('div'); d.innerHTML=cardH(l,i); tmp.appendChild(d.firstElementChild); });
@@ -1236,9 +1363,11 @@ function checkLoginPost(){
 
 function goStep(n){
   if(n===3){
-    if(!document.getElementById('f-title').value){showToast('⚠️ Title भरा');return;}
-    if(!document.getElementById('f-price').value){showToast('⚠️ Price भरा');return;}
-    if(!document.getElementById('f-loc').value){showToast('⚠️ Location भरा');return;}
+    if(!document.getElementById('f-title').value){showToast('Title भरा');return;}
+    if(!document.getElementById('f-price').value){showToast('Price भरा');return;}
+    if(!document.getElementById('pf-d').value){showToast('जिल्हा निवडा');return;}
+    if(document.getElementById('pf-pin').value&&document.getElementById('pf-pin').value.length!==6){showToast('6 अंकी पिन कोड भरा');return;}
+    if(!document.getElementById('f-loc').value){showToast('Location भरा');return;}
   }
   if(n===4){
     if(!curUser){
@@ -1265,7 +1394,7 @@ function setStep(n){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function selCat(el,cat){document.querySelectorAll('.cat-select-item').forEach(e=>e.classList.remove('active'));el.classList.add('active');selCatV=cat;}
+function selCat(el,cat){document.querySelectorAll('.cat-select-item').forEach(e=>e.classList.remove('active'));el.classList.add('active');selCatV=cat;document.getElementById('f-unit').value=cat==='Farm'?'acre':'sqft';}
 
 function handlePhotos(input){
   photoFiles=Array.from(input.files).slice(0,5);
@@ -1274,24 +1403,35 @@ function handlePhotos(input){
   showToast(`${photoFiles.length} फोटो सिलेक्ट झाले`);
 }
 
+async function shrinkPhoto(f){
+  try{
+    const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');
+    c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+    const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+    return o&&o.size<f.size?new File([o],'photo.jpg',{type:'image/jpeg'}):f;
+  }catch(e){return f;}
+}
+
 async function submitListing(){
   if(!curUser){openLoginModal();return;}
   const name=document.getElementById('f-name').value.trim();
   const phone=document.getElementById('f-phone').value.trim();
-  if(!name){showToast('⚠️ नाव भरा');return;}
-  if(!phone||phone.length!==10){showToast('⚠️ Valid 10-digit phone भरा');return;}
+  if(!name){showToast('नाव भरा');return;}
+  if(!phone||phone.length!==10){showToast('Valid 10-digit phone भरा');return;}
   const btn=document.getElementById('submitBtn');
   btn.disabled=true;
 
   // ── UPLOAD IMAGES ──
   let imgUrls = [];
   if(photoFiles.length > 0){
-    btn.textContent='⏳ Photos upload होत आहेत...';
+    btn.textContent='Photos upload होत आहेत...';
     try {
-      const uploadPromises = photoFiles.map(async (f) => {
-        const ext = (f.name.split('.').pop()||'jpg').toLowerCase();
-        const fn = `listings/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
-        const {data, error:ue} = await sb.storage.from('property-images').upload(fn, f, {cacheControl:'3600', upsert:false, contentType:f.type});
+      const { urls } = await api('uploadUrls', { count: photoFiles.length });
+      const uploadPromises = photoFiles.map(async (orig, i) => {
+        const f = await shrinkPhoto(orig);
+        const fn = urls[i].path;
+        const {error:ue} = await sb.storage.from('property-images').uploadToSignedUrl(fn, urls[i].token, f, {contentType:f.type});
         
         if (ue) throw ue;
         const {data:{publicUrl}} = sb.storage.from('property-images').getPublicUrl(fn);
@@ -1299,22 +1439,22 @@ async function submitListing(){
       });
       
       imgUrls = await Promise.all(uploadPromises);
-      showToast('✅ Photos uploaded!');
+      showToast('Photos uploaded!');
     } catch(uploadEx){
       console.error('Upload exception:', uploadEx);
-      showToast('⚠️ Photo error: '+uploadEx.message);
+      showToast('Photo error: '+uploadEx.message);
     }
   }
 
-  btn.textContent='⏳ Saving...';
+  btn.textContent='Saving...';
   const ptype=document.querySelector('input[name="ptype"]:checked')?.value||'Owner';
   const insertData = {
     title:document.getElementById('f-title').value,
     category:selCatV,
     price: Math.min(Math.max(parseInt(document.getElementById('f-price').value)||0, 1), 999999999), 
-    area:document.getElementById('f-area').value,
+    area:areaInput(),
     bedrooms:document.getElementById('f-bhk').value,
-    location:document.getElementById('f-loc').value,
+    location:fullLocation(),
     desc:document.getElementById('f-desc').value,
     seller:name,
     seller_type:ptype,
@@ -1324,16 +1464,15 @@ async function submitListing(){
       const u = document.getElementById('f-maps').value.trim();
       if (u && (u.includes('maps.google') || u.includes('goo.gl/maps') || u.includes('maps.app.goo.gl'))) return u;
       return null;
-    })(),
-    verified:false,
-    user_email: curUser.email
+    })()
   };
   
-  try { Object.assign(insertData, { status:'pending', badge:ptype==='Owner'?'Owner':'Broker', badge_class:ptype==='Owner'?'owner':'' }); } catch(e){}
-  const {error:ie}=await sb.from('properties').insert(insertData);
-  btn.disabled=false;btn.textContent='🎉 जाहिरात सबमिट करा';
-  if(ie){showToast('⚠️ Error: '+ie.message);return;}
-  ['f-title','f-price','f-area','f-loc','f-maps','f-desc','f-name','f-phone'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  let ie=null;
+  try { await api('post', { listing: insertData }); } catch(e) { ie=e; }
+  btn.disabled=false;btn.textContent='जाहिरात सबमिट करा';
+  if(ie){showToast('Error: '+ie.message);return;}
+  ['f-title','f-price','f-area','f-loc','f-maps','f-desc','f-name','f-phone','pf-d','pf-pin'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  fillTalukas('pf-t','','choose');
   document.getElementById('photoPreview').innerHTML='';photoFiles=[];
   setStep(1);showPage('success');
 }
@@ -1357,8 +1496,8 @@ function updateDashUI(){
 async function loadMyListings(){
   const grid=document.getElementById('myListingsGrid');
   grid.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted)">जाहिराती लोड होत आहेत...</div>';
-  const {data, error}=await sb.from('properties').select('*').eq('user_email', curUser.email).order('created_at',{ascending:false}).limit(20);
-  if (error) console.error("❌ Error fetching properties for dashboard:", error);
+  let data=[];
+  try { data=(await api('mine')).rows; } catch(e) { grid.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted)">'+esc(e.message)+'</div>'; return; }
 
   document.getElementById('ds-l').textContent=data?.length||0;
 
@@ -1370,19 +1509,19 @@ async function loadMyListings(){
   
   grid.innerHTML=data.map(l=>`
     <div class="my-listing-item">
-      <img class="my-listing-img" src="${(l.img?l.img.split(',')[0]:'')||'https://placehold.co/75x75/f5e6e2/c84b31?text=🏠'}" alt="" onerror="this.src='https://placehold.co/75x75/f5e6e2/c84b31?text=🏠'">
+      <img class="my-listing-img" src="${(l.img?esc(l.img.split(',')[0]):'')||'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2275%22%20height%3D%2275%22%20viewBox%3D%220%200%2075%2075%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%2824.299999999999997%2024.299999999999997%29%20scale%281.1%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E'}" alt="" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2275%22%20height%3D%2275%22%20viewBox%3D%220%200%2075%2075%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%2824.299999999999997%2024.299999999999997%29%20scale%281.1%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E'">
       <div class="my-listing-body">
         <div class="my-listing-title">${esc(l.title)}</div>
         <div class="my-listing-price">${fp(l.price)}</div>
-        <div style="margin-top:3px"><span class="status-badge status-${l.status}">${l.status==='approved'?'● Active':l.status==='pending'?'⏳ Pending':'✓ Sold'}</span></div>
+        <div style="margin-top:3px"><span class="status-badge status-${l.status}">${l.status==='approved'?'● Active':l.status==='pending'?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Pending':l.status==='rejected'?'✗ Rejected':'✓ Sold'}</span></div>
         <div class="my-listing-actions">
-          <button class="btn-sm btn-sm-del" onclick="delListing('${l.id}')">🗑 Delete</button>
+          <button class="btn-sm btn-sm-del" onclick="delListing('${l.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg> Delete</button>
         </div>
       </div>
     </div>`).join('');
 }
 
-async function delListing(id){if(!confirm('Delete?'))return;await sb.from('properties').delete().eq('id',id);showToast('🗑 Deleted');loadMyListings();}
+async function delListing(id){if(!confirm('Delete?'))return;try{await api('delete',{id});showToast('Deleted');}catch(e){showToast(''+e.message);}loadMyListings();}
 
 function dashTab(btn,tabId){
   document.querySelectorAll('.dash-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
@@ -1396,17 +1535,14 @@ let curAdminTab = 'pending';
 
 async function adminLogin(){
   const pass = document.getElementById('admin-pass').value;
-  if(!pass){ showToast('⚠️ Password enter करा'); return; }
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pass));
-  const hash = [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
-  if(hash === ADMIN_HASH){
+  if(!pass){ showToast('Password enter करा'); return; }
+  try {
+    adminToken = (await api('adminLogin', { password: pass })).token;
     document.getElementById('admin-login').style.display='none';
     document.getElementById('admin-content').style.display='block';
     loadAdminTab('pending',document.getElementById('at-p'));
-  } else {
-    showToast('⚠️ Wrong password');
-    document.getElementById('admin-pass').value='';
-  }
+  } catch(e) { showToast(''+e.message); }
+  document.getElementById('admin-pass').value='';
 }
 
 async function loadAdminTab(status, btn){
@@ -1416,27 +1552,26 @@ async function loadAdminTab(status, btn){
   const grid = document.getElementById('adminGrid');
   grid.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">Loading...</div>';
 
-  let q = sb.from('properties').select('*').order('created_at',{ascending:false});
-  if(status !== 'all') q = q.eq('status', status);
-  const {data, error} = await q;
+  let data=[], error=null;
+  try { data=(await api('adminList',{status})).rows; } catch(e) { error=e; }
 
-  if(error){ grid.innerHTML='<div style="padding:20px;color:red">Error: '+error.message+'</div>'; return; }
+  if(error){ grid.innerHTML='<div style="padding:20px;color:red">Error: '+esc(error.message)+'</div>'; return; }
   if(!data?.length){ grid.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted)">No listings in this tab</div>'; return; }
 
   grid.innerHTML = data.map(l=>`
     <div class="admin-row" id="arow-${l.id}">
-      <img src="${(l.img?l.img.split(',')[0]:'')||'https://placehold.co/65x65/f5e6e2/c84b31?text=🏠'}" onerror="this.src='https://placehold.co/65x65/f5e6e2/c84b31?text=🏠'" alt="">
+      <img src="${(l.img?esc(l.img.split(',')[0]):'')||'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2265%22%20height%3D%2265%22%20viewBox%3D%220%200%2065%2065%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%2819.299999999999997%2019.299999999999997%29%20scale%281.1%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E'}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2265%22%20height%3D%2265%22%20viewBox%3D%220%200%2065%2065%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5e6e2%22%2F%3E%3Cg%20transform%3D%22translate%2819.299999999999997%2019.299999999999997%29%20scale%281.1%29%22%20fill%3D%22none%22%20stroke%3D%22%23c84b31%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5L12%204l9%207.5M5.5%209.5V20h13V9.5M10%2020v-6h4v6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E'" alt="">
       <div style="flex:1;min-width:0">
         <div style="font-size:13px;font-weight:700">${esc(l.title)}</div>
         <div style="font-size:12px;color:var(--muted)">${fp(l.price)} · ${esc(l.location)}</div>
-        <div style="font-size:11px;color:var(--muted)">${esc(l.seller)} · ${l.phone} · ${ta(l.created_at)}</div>
+        <div style="font-size:11px;color:var(--muted)">${esc(l.seller)} · ${esc(l.phone)} · ${ta(l.created_at)}</div>
         <span class="status-badge status-${l.status||'pending'}" style="margin-top:4px;display:inline-block">${l.status||'pending'}</span>
         <div class="admin-actions">
           ${l.status!=='approved'?`<button class="btn-approve" onclick="adminUpd('${l.id}','approved',false)">✓ Approve</button>`:''}
           <button class="btn-approve" onclick="adminUpd('${l.id}','approved',true)">✓✓ Approve+Verify</button>
           ${l.status!=='rejected'?`<button class="btn-reject" onclick="adminUpd('${l.id}','rejected',false)">✗ Reject</button>`:''}
           ${l.status!=='pending'?`<button class="btn-approve" style="background:#FFF3E0;color:#E65100;border-color:#FFB74D" onclick="adminUpd('${l.id}','pending',false)">↩ Pending</button>`:''}
-          <button class="btn-reject" onclick="adminDel('${l.id}')">🗑 Delete</button>
+          <button class="btn-reject" onclick="adminDel('${l.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg> Delete</button>
         </div>
       </div>
     </div>`).join('');
@@ -1446,29 +1581,22 @@ async function adminUpd(id, status, verify){
   const row = document.getElementById('arow-'+id);
   if(row){ row.style.opacity='0.5'; row.style.pointerEvents='none'; }
 
-  const upd = { status: status };
-  if(verify) upd.verified = true;
-
-  const { data: updData, error } = await sb
-    .from('properties')
-    .update(upd)
-    .eq('id', id)
-    .select();
-
-  if(error){
-    alert('Update failed!\n\nError: ' + error.message + '\n\nCode: ' + error.code + '\n\nHint: ' + (error.hint||'none'));
+  let updData;
+  try { updData=(await api('adminUpdate',{id,status,verify})).rows; }
+  catch(e){
+    alert('Update failed!\n\n' + e.message);
     if(row){ row.style.opacity='1'; row.style.pointerEvents='auto'; }
     return;
   }
 
   if(!updData || updData.length === 0){
-    alert('Update returned no rows! The listing ID may be wrong or RLS is blocking the update.');
+    alert('Update returned no rows! The listing may have been deleted.');
     if(row){ row.style.opacity='1'; row.style.pointerEvents='auto'; }
     return;
   }
 
   showToast(
-    status==='approved' ? '✅ Approved! Now live on homepage.' :
+    status==='approved' ? 'Approved! Now live on homepage.' :
     status==='rejected' ? '✗ Rejected' : '↩ Moved to pending'
   );
 
@@ -1481,9 +1609,8 @@ async function adminUpd(id, status, verify){
 
 async function adminDel(id){
   if(!confirm('Permanently delete this listing?')) return;
-  const {error} = await sb.from('properties').delete().eq('id', id);
-  if(error){ showToast('⚠️ '+error.message); return; }
-  showToast('🗑 Deleted');
+  try { await api('adminDelete',{id}); } catch(e){ showToast(''+e.message); return; }
+  showToast('Deleted');
   const tabBtn = document.getElementById(
     curAdminTab==='pending'?'at-p':curAdminTab==='approved'?'at-a':curAdminTab==='rejected'?'at-r':'at-all'
   );
@@ -1565,23 +1692,25 @@ function dbSearch(){clearTimeout(srchTimer);srchTimer=setTimeout(()=>loadListing
 //  PAGES & UI
 // ═══════════════════════════════════════
 function showPage(page){
+  navPage(page);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(`page-${page}`).classList.add('active');
   document.getElementById('bottomNav').style.display=['post','success','admin'].includes(page)?'none':'flex';
   document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
   if(page==='home'){
     document.getElementById('bn-home').classList.add('active');
-    document.getElementById('searchInput').value='';
-    loadListings(true);
+    if(keepList){const y=homeY;loadListings(false).then(()=>window.scrollTo({top:y,behavior:'instant'}));}
+    else{document.getElementById('searchInput').value='';loadListings(true);}
+    keepList=false;
     resetOGTags();
   }
   if(page==='dash'){document.getElementById('bn-dash').classList.add('active');updateDashUI();}
   if(page==='saved'){document.getElementById('bn-saved').classList.add('active');renderSavedPage();}
   window.scrollTo(0,0);
 }
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-function openSheet(){document.getElementById('filterSheet').classList.add('open');}
-function closeSheet(){document.getElementById('filterSheet').classList.remove('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');layerClosed();}
+function openSheet(){document.getElementById('filterSheet').classList.add('open');layerOpened();}
+function closeSheet(){document.getElementById('filterSheet').classList.remove('open');layerClosed();}
 // function onav(el,pos,wid){if(el.value.length>1)el.value=el.value.slice(-1);if(el.value&&pos<5){const ins=document.querySelectorAll(`#${wid} .otp-input`);if(ins[pos+1])ins[pos+1].focus();}}
 function onav(el,pos,wid){el.value=el.value.replace(/[^0-9]/g,'');if(el.value.length>1)el.value=el.value.slice(-1);if(el.value&&pos<5){const ins=document.querySelectorAll(`#${wid} .otp-input`);if(ins[pos+1])ins[pos+1].focus();}}
 
@@ -1595,21 +1724,23 @@ function otpKey(e, el, pos, wid) {
   }
 }
 
-function toggleLang(){lang=lang==='mr'?'en':'mr';document.getElementById('langBtn').textContent=lang==='mr'?'मराठी':'English';document.getElementById('hero-title').innerHTML=lang==='mr'?'महाराष्ट्र / विदर्भ मधील<br>मालमत्ता शोधा 🏡':'Find Property in<br>Paratwada / Achalpur 🏡';document.getElementById('hero-sub').textContent=lang==='mr'?'जमीन, घर, दुकान – थेट मालकाशी संपर्क':'Land, House, Shop – Direct owner contact';showToast(lang==='mr'?'मराठी भाषा सक्रिय':'English active');}
+function toggleLang(){lang=lang==='mr'?'en':'mr';document.getElementById('langBtn').textContent=lang==='mr'?'मराठी':'English';applyLang();if(placeOn()||document.getElementById('page-home').classList.contains('active'))loadListings(true);showToast(lang==='mr'?'मराठी भाषा सक्रिय':'English active');}
 
 // ═══════════════════════════════════════
 //  UTILITIES
 // ═══════════════════════════════════════
 // ── LIGHTBOX ──
 function openLightbox(src) {
-  if (!src || src.includes('placehold.co')) return; // don't open for placeholder
+  if (!src || src.startsWith('data:')) return; // don't open for placeholder
   document.getElementById('lightbox-img').src = src;
   document.getElementById('lightbox').classList.add('open');
+  layerOpened();
   document.body.style.overflow = 'hidden'; // prevent background scroll
 }
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
   document.body.style.overflow = '';
+  layerClosed();
 }
 // Close lightbox with Escape key
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
@@ -1619,26 +1750,334 @@ function ta(d){if(!d)return'–';const s=(Date.now()-new Date(d))/1000;if(s<3600
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);}
 
+
+// ═══════════════════════════════════════
+//  PLACE SEARCH (district, taluka, PIN code)
+// ═══════════════════════════════════════
+// District, Marathi name, other spellings, talukas (name, Marathi, lat x100, lon x100, other spellings; "!" = common word),
+// PIN codes (6 digits + lat x100 + lon x100). The first 11 districts are Vidarbha. Positions: GeoNames, CC BY 4.0.
+const PLACES = [
+["Amravati", "अमरावती", "Amaravati,Amrawati,Amaravti", "Amravati,अमरावती,2093,7775,Amaravati,Amrawati,Badnera,बडनेरा|Achalpur,अचलपूर,2126,7751,Paratwada,Paratwda,Paratwara,परतवाडा,Ellichpur|Anjangaon Surji,अंजनगाव सुर्जी,2117,7731,Anjangaon,अंजनगाव|Bhatkuli,भातकुली,2091,7761|Chandur Bazar,चांदूर बाजार,2124,7775,Chandurbazar,Chandur Bajar,चांदुरबाजार|Chandur Railway,चांदूर रेल्वे,2081,7798,Chandur Rly|Chikhaldara,चिखलदरा,2140,7732,Chikhaldhara|Daryapur,दर्यापूर,2092,7733|Dhamangaon Railway,धामणगाव रेल्वे,2079,7814,Dhamangaon,Dhamangaon Rly,धामणगाव|Dharni,धारणी,2146,7689|Morshi,मोर्शी,2134,7801|Nandgaon Khandeshwar,नांदगाव खंडेश्वर,2068,7783,Nandgaon Khandeshwer|Teosa,तिवसा,2109,7806,Tiosa,Tivsa|Warud,वरूड,2147,7827", "4446012093777544460220917761444603209377754446042093777544460520937775444606209377754446072093777544470120867774444702214676894447042124777544470521177731444706209577224447072079781444470820687783444709208778134447102072780744471120807823444717213477304447192145768044472021347777444723212777674448012103776644480220977757444803209277334448042109775644480521307752444806212277494448072140773244480821217739444809213077644448102124777544481321587723444901210977894449022107780044490321097806444904208177984449052134780144490621477827444907215678304449082142781844491520937775"],
+["Akola", "अकोला", "", "Akola,अकोला,2071,7700|Akot,अकोट,2110,7706|Balapur,बाळापूर,2067,7677,Wadegaon,वाडेगाव,बाळापुर|Barshitakli,बार्शीटाकळी,2058,7707,Barshi Takli,बार्शी टाकळी|Murtizapur,मूर्तिजापूर,2072,7743,Murtijapur|Patur,पातूर,2046,7694|Telhara,तेल्हारा,2103,7684", "4440012071770044400220717700444003208277124440042067770144400520717700444006205777074441012110770644410220737721444103206077394441042069770944410620797754444107207277434441082103768444410920787686444111204777114441172104770144412621097700444302206776774443112068771744440120587707444402207177004444052049771844440720587724444501204676944445022058768544451120407684"],
+["Buldhana", "बुलढाणा", "Buldana,Buldhna,बुलडाणा", "Buldhana,बुलढाणा,2053,7618,Buldana,बुलडाणा|Chikhli,चिखली,2035,7626,Chikhali|Deulgaon Raja,देऊळगाव राजा,2002,7604,Deolgaon Raja|Jalgaon Jamod,जळगाव जामोद,2105,7653|Khamgaon,खामगाव,2071,7657|Lonar,लोणार,1999,7652|Malkapur,मलकापूर,2089,7620|Mehkar,मेहकर,2015,7657|Motala,मोताळा,2068,7621|Nandura,नांदुरा,2083,7646|Sangrampur,संग्रामपूर,2103,7668|Shegaon,शेगाव,2079,7670|Sindkhed Raja,सिंदखेड राजा,1995,7613,Sindkhedraja", "44300120537618443002204776164431012089762044310220817621443103206876214431042090762644310620387597443112203576264432012035762644320220027638443203199576134432042002760444320620097618443301201576574433021999765244330320197672443304203076584433081996763244340120917635443402210176514434032095764444340420837646444201209776734442022103766844420320797670444204211076734443012041764444430320717657444304208576564443062070764444431220797670"],
+["Washim", "वाशिम", "वाशीम", "Washim,वाशिम,2011,7713|Karanja,कारंजा,2048,7749,Karanja Lad,कारंजा लाड|Malegaon,मालेगाव,2040,7711,Malegaon Jahangir|Mangrulpir,मंगरुळपीर,2031,7734,Mangrul Pir,मंगरूळपीर|Manora,मानोरा,2022,7756|Risod,रिसोड,1998,7679", "4441052048774944411020637753444403203177344444042022775644440920227731444503204077114445042017769844450520117713444506199876794445072004773144451020027696"],
+["Yavatmal", "यवतमाळ", "Yeotmal,Yawatmal", "Yavatmal,यवतमाळ,2039,7813,Yeotmal|Arni,आर्णी,2006,7795|Babhulgaon,बाभुळगाव,2056,7817,Babulgaon|Darwha,दारव्हा,2031,7777,Darwah|Digras,दिग्रस,2010,7772|Ghatanji,घाटंजी,2014,7831|Kalamb,कळंब,2044,7833|Kelapur,केळापूर,2002,7855,Pandharkawada,पांढरकवडा|Mahagaon,महागाव,1979,7777|Maregaon,मारेगाव,2010,7881|!Ner,नेर,2049,7787,Ner Parsopant,नेर परसोपंत|Pusad,पुसद,1991,7758|Ralegaon,राळेगाव,2042,7852|Umarkhed,उमरखेड,1960,7769|!Wani,वणी,2006,7895|Zari Jamani,झरी जामणी,1989,7872,Zari Jamni,Jhari Jamni,झरी जामनी", "44500120397813445002203678154451012056781744510220497787445103200677954451052016780644510619917807445109201778154451102023778244520120357788445202203177774452032010777244520419917758445205197977774452061960776944520719587796445209200977694452102043776744521119677758445215198577574452161991775844523019707788445301201478314453022000785444530320137880445304200678954453051992785544530619957831445307198579004453082030787044532320247849445324198978724454012044783344540220427852"],
+["Nagpur", "नागपूर", "", "Nagpur City,नागपूर शहर,2115,7908,Nagpur Urban|Nagpur Rural,नागपूर ग्रामीण,2115,7908,Butibori,Buti Bori,बुटीबोरी|Bhiwapur,भिवापूर,2076,7952|Hingna,हिंगणा,2107,7896|Kalmeshwar,कळमेश्वर,2123,7892,Kalameshwar|Kamptee,कामठी,2122,7920,Kamthi|Katol,काटोल,2127,7859|!Kuhi,कुही,2101,7937|Mauda,मौदा,2115,7940,Mouda|Narkhed,नरखेड,2138,7846|Parseoni,पारशिवनी,2137,7915,Parshivni,Parsioni|Ramtek,रामटेक,2140,7933|Saoner,सावनेर,2139,7892,Savner|Umred,उमरेड,2085,7932,Umrer", "440001211479094400022115790844000321157908440005211479094400062114790944000721147909440008211479094400102116790944001221267846440013211278624400142118790944001521167909440016211579084400172116790944001821157910440019211679094400202116790744002121167907440022211679074400232112789444002421107910440025211179064400262116790744002721167907440030211379074400322114791144003321137907440034211379074400352113790744003621117902440037210979094410012122792044110121577900441102212679164411032116786244110421157940441105213779154411062140793344110721397892441108209379084411092139789244111021077896441111212779044411122144788844111321357903441122209778974411232122790644120120767952441202210179374412032085793244120420997920441210209779504412142068792544130121357837441302212778594413032145784544130421457850441305213378464413062138786344140121507935441404212579224415012123789244150221277881"],
+["Wardha", "वर्धा", "", "Wardha,वर्धा,2074,7860|Arvi,आर्वी,2100,7823|Ashti,आष्टी,2120,7818|Deoli,देवळी,2065,7848|Hinganghat,हिंगणघाट,2055,7884|Karanja,कारंजा,2117,7841,Karanja Ghadge,कारंजा घाडगे|Samudrapur,समुद्रपूर,2064,7896|Seloo,सेलू,2084,7871", "44200120747860442003207478604421012065784844210220667882442104208478714421052074785944210620937848442107207478604421112078786744220121007823442202212078184422032117784144230120557884442302207778344423032065784844230420657864442305206478964423062064782944230720457876"],
+["Bhandara", "भंडारा", "", "Bhandara,भंडारा,2117,7965|Lakhandur,लाखांदूर,2074,7988|Lakhani,लाखनी,2107,7983,Lakhni|Mohadi,मोहाडी,2131,7967|Pauni,पवनी,2079,7964,Pavni|Sakoli,साकोली,2109,7999|Tumsar,तुमसर,2138,7973", "441802210979994418032074798844180421077983441805208779884418092100798844190320977969441904211779654419052124797144190621177959441907215679734419082085797444190921317967441910207979644419122138797344191321357977441914213879584419152145797844192421127968"],
+["Gondia", "गोंदिया", "Gondiya", "Gondia,गोंदिया,2146,8019,Gondiya|Amgaon,आमगाव,2137,8038|Arjuni Morgaon,अर्जुनी मोरगाव,2082,8007|Deori,देवरी,2107,8037|Goregaon,गोरेगाव,2135,8021|Sadak Arjuni,सडक अर्जुनी,2113,8019|Salekasa,सालेकसा,2131,8051|Tirora,तिरोडा,2140,7993,Tiroda", "4416012146801944161421438012441701208280074417022079801044180121358021441806210580124418072113801944190121078037441902213780384419112140799344191621318051"],
+["Chandrapur", "चंद्रपूर", "", "Chandrapur,चंद्रपूर,1995,7930|Ballarpur,बल्लारपूर,1984,7947,Ballarshah,Balharshah|Bhadravati,भद्रावती,2010,7911|Bramhapuri,ब्रह्मपुरी,2061,7986,Brahmapuri|Chimur,चिमूर,2049,7937|Gondpipri,गोंडपिपरी,1965,7963,Gondpimpri|Jiwati,जिवती,1961,7906|Korpana,कोरपना,1974,7899|!Mul,मूल,2007,7968,Mool|Nagbhid,नागभीड,2058,7968,Nagbhir|Pombhurna,पोंभुर्णा,1984,7963|Rajura,राजुरा,1978,7936|Sawali,सावली,2008,7978,Saoli|Sindewahi,सिंदेवाही,2029,7966|Warora,वरोरा,2023,7900", "4412052058796844120620617986441207202879784412122017796844121520267981441221204279644412222029796644122320347959441224200779684412252008797844122619927972442401199579304424022023789544240319937932442404200179304424062002792344250119957930442502199579304425032013790344250519947913442507198479474427011984794744270219657963442901198479474429022010791144290320497937442904204779484429051978793644290620337924442907202379004429081961790644291420327907442916197478994429171977791344291819847963"],
+["Gadchiroli", "गडचिरोली", "", "Gadchiroli,गडचिरोली,2018,8001|Aheri,अहेरी,1941,8000|Armori,आरमोरी,2047,7998|Bhamragad,भामरागड,1941,8058,Bhamragarh|Chamorshi,चामोर्शी,1979,7995|Desaiganj (Wadsa),देसाईगंज (वडसा),2062,7996,Desaiganj,Wadsa,Vadasa,देसाईगंज,वडसा|Dhanora,धानोरा,2027,8031|Etapalli,एटापल्ली,1971,8042,Ettapalli|Korchi,कोरची,2071,8047|Kurkheda,कुरखेडा,2062,8021|Mulchera,मुलचेरा,1968,8000|Sironcha,सिरोंचा,1885,7996", "441208204779984412092071804744121720448019442504188579964426031979799544260419788003442605201880014426062027803144270319488006442704197180424427051941800044270719707980442709192680204427101941805844291919688000"],
+["Ahilyanagar", "अहिल्यानगर", "Ahmednagar,Ahmadnagar,अहमदनगर", "Ahilyanagar,अहिल्यानगर,1909,7474,Ahmednagar,Ahmadnagar,अहमदनगर|Akole,अकोले,1950,7386|Jamkhed,जामखेड,1874,7531|Karjat,कर्जत,1855,7501|Kopargaon,कोपरगाव,1988,7448|Nevasa,नेवासा,1955,7493,Newasa|Parner,पारनेर,1900,7444|Pathardi,पाथर्डी,1917,7517|Rahata,राहाता,1972,7448,Rahta,Shirdi,शिर्डी|Rahuri,राहुरी,1939,7465|Sangamner,संगमनेर,1957,7421|Shevgaon,शेवगाव,1935,7522|Shrigonda,श्रीगोंदा,1862,7470|Shrirampur,श्रीरामपूर,1962,7466", "41320118747531413204186375424132051874753141370118627470413702187274594137031889745941370419287473413705193974654137061940745041370719777462413708198574614137091962746641371019727448413711196274664137121919750741371319727448413714195774214137151956746541371619467469413717195675204137181967747041371919727448413720196274664137211950746941372219397465413723186575094137251962746641372618627470413728187874694137361972744841373719617456413738195774214137391962746641400119097474414002190174884140031909747441400519017465414006189674754141011883748341410219177517414103191274534141051955749341410619167503414110190974744141111921746741411319107546414201190074924143011900744441430219007444414303191074394143041918743441430519057423414306189674284144011875749841440218557501414403183974844145011928749141450219357522414503193675444145041935752241450519287518414601191674774146021916753841460319557493414604194475074146051955749341460619557493414607195574934146091949749741470118557458422601195073864226021957742142260319507410422604195373794226051957742142260819577421422610194173984226111971741942262018757464422622193574304231071972744842310919777448423601198874484236021920746842360319357488423604189374324236051982744042360719207468"],
+["Beed", "बीड", "Bid", "Beed,बीड,1899,7576|Ambajogai,अंबाजोगाई,1873,7639,Ambejogai|Ashti,आष्टी,1881,7518|Dharur,धारूर,1882,7611,Kille Dharur,किल्ले धारूर|Georai,गेवराई,1926,7575,Gevrai|Kaij,केज,1871,7607,Kej|Majalgaon,माजलगाव,1916,7621|Parli,परळी,1885,7653,Parli Vaijnath,परळी वैजनाथ|Patoda,पाटोदा,1880,7548|Shirur Kasar,शिरूर कासार,1907,7544|Wadwani,वडवणी,1899,7604", "4132071906759541322918927646413249190875364142021897750841420318817518414204188075484142051904762641420818817518431122189975764311231871760743112418827611431125189975764311261906764443112719267575431128189776304311291924760543113019297560431131191676214311421895758443114319167570431144189976044311531907759743151518807659431517187376394315181873763943151918747649431520188576534315231880754843153018907647"],
+["Chhatrapati Sambhajinagar", "छत्रपती संभाजीनगर", "Aurangabad,Sambhajinagar,औरंगाबाद,संभाजीनगर", "Chhatrapati Sambhajinagar,छत्रपती संभाजीनगर,1988,7534,Aurangabad,Sambhajinagar,औरंगाबाद,संभाजीनगर|Gangapur,गंगापूर,1970,7501|Kannad,कन्नड,2026,7514|Khuldabad,खुलताबाद,2001,7519|Paithan,पैठण,1948,7539|Phulambri,फुलंब्री,2009,7542|Sillod,सिल्लोड,2030,7565|Soegaon,सोयगाव,2060,7562,Soygaon|Vaijapur,वैजापूर,1993,7473", "423701199374734237022012753342370320007492431001198875344310021992752443100319887534431004198875344310051988753443100619887534431007201375514310082004753543100919887534431010198875344310111988753443110120017519431102200875144311032026751443110420267537431105196875384311071948753943110919707501431110201875634311112009754443111220307565431113204275514311152007750643111620107482431117205075734311182061757243112020607562431121201375074311331980752343113420197555431135202275634311361970750143113719487539431147203775304311481948753943115020537536431151202075434311522011752943115419877558"],
+["Dharashiv", "धाराशिव", "Osmanabad,उस्मानाबाद", "Dharashiv,धाराशिव,1818,7604,Osmanabad,उस्मानाबाद|Bhum,भूम,1846,7566,Bhoom|Kalamb,कळंब,1858,7602,Kallam|Lohara,लोहारा,1799,7633|Omerga,उमरगा,1784,7662,Umarga,Omarga|Paranda,परांडा,1826,7546|Tuljapur,तुळजापूर,1801,7607|!Washi,वाशी,1854,7578,Vashi", "413405181876044135011818760441350218267546413503185475784135041846756641350518507547413506177576164135071858760241350817927641413509183176234135101819762641351418197604413521181976044135231819760441352518397587413526184675664135281853762341353118577614413534184675664135441819760441358117807639413582182476154136011801760741360217837631413603177776214136041789764641360517787647413606178476624136071852761841360817997633413623178975994136241796758943152218197604"],
+["Dhule", "धुळे", "Dhulia", "Dhule,धुळे,2090,7478|Sakri,साक्री,2099,7431|Shirpur,शिरपूर,2135,7488|Shindkheda,शिंदखेडा,2127,7474,Sindkheda,Sindkhede", "4240012090747842400220917472424004209074784240052097747842400620777471424301208674924243022089745842430320927452424304209974314243052114743042430620917401424307210774684243082074748442430921117480424310209274244243112078748742431820957489425403211874934254042122748642540521357488425406212774744254072117746242540821277461425421212874974254272132747342542821557487"],
+["Hingoli", "हिंगोली", "", "Hingoli,हिंगोली,1971,7714|Aundha Nagnath,औंढा नागनाथ,1957,7708|Basmath,वसमत,1933,7716,Vasmath,Basmat|Kalamnuri,कळमनुरी,1967,7731|Sengaon,सेनगाव,1979,7689", "43151219837684431513197177144315421979768943170119567729431702196777314317031988769643170519577708"],
+["Jalgaon", "जळगाव", "", "Jalgaon,जळगाव,2100,7557|Amalner,अमळनेर,2104,7506|Bhadgaon,भडगाव,2067,7523|Bhusawal,भुसावळ,2104,7579|Bodwad,बोदवड,2090,7602|Chalisgaon,चाळीसगाव,2046,7502|Chopda,चोपडा,2125,7530|Dharangaon,धरणगाव,2101,7527|Erandol,एरंडोल,2092,7533|Jamner,जामनेर,2081,7578|Muktainagar,मुक्ताईनगर,2105,7606,Edlabad|Pachora,पाचोरा,2067,7535|Parola,पारोळा,2088,7512|Raver,रावेर,2125,7604|Yawal,यावल,2117,7570", "4241012046750242410220517508424103206275084241042078755142410520677523424106206074944241072062750342410820387488424119204874974242012067753542420220767544424203205875484242042065755842420520717568424206208175784242072122754742420820647596425001210075574250022107755942500320977564425004210075574251012104756142510220917497425103210475474251042098753842510521017527425107212575304251082126751742510920927533425110208075314251112088751242511220817507425113209475014251142094756242511520797544425116208675574252012104757942520320927569425301211775704253022114755742530321217547425304211275734253052100759242530621057606425307210475794253082103759742530921007569425310209076024253112096758142532720997633425401210475064254022115750242542021167511425501211175884255022114759142550321167582425504212975904255052121759342550621167596425507211576034255082125760442552421177583"],
+["Jalna", "जालना", "", "Jalna,जालना,1984,7589|!Ambad,अंबड,1961,7579|Badnapur,बदनापूर,1987,7573|Bhokardan,भोकरदन,2026,7577|Ghansawangi,घनसावंगी,1949,7603|Jafrabad,जाफराबाद,2018,7603,Jaffrabad|Mantha,मंठा,1965,7639|Partur,परतूर,1960,7622", "43111420267577431132204575874312021987757343120319847589431204196175794312051950757543120620187603431207196476084312082010759843120919497603431211193676044312121936757143121319907601431214197976114312152007758343150119607622431502195076354315041965763943150719317619"],
+["Kolhapur", "कोल्हापूर", "", "Karveer (Kolhapur),करवीर (कोल्हापूर),1670,7423,Karvir,Karveer,करवीर|Ajara,आजरा,1612,7421,Ajra|Bhudargad,भुदरगड,1632,7414,Gargoti,गारगोटी|Chandgad,चंदगड,1594,7418|Gadhinglaj,गडहिंग्लज,1622,7435|Gaganbawada,गगनबावडा,1659,7391,Gaganbavada|Hatkanangale,हातकणंगले,1669,7446,Hatkanangle,Ichalkaranji,इचलकरंजी|Kagal,कागल,1658,7432|Panhala,पन्हाळा,1681,7411|Radhanagari,राधानगरी,1640,7400|Shahuwadi,शाहूवाडी,1691,7395|Shirol,शिरोळ,1674,7460,Jaysingpur,जयसिंगपूर", "41510116937379416001166474194160021670742341600316707423416004167074234160051670742741600616707423416007167074234160081670742341601016707423416011166574134160121670742341601316667423416101167874554161021674746041610316747460416104167474604161051674746041610616747460416107167474604161081674746041610916767441416110166974464161111683744441611216877431416113168174114161141688741941611516697446416116166974464161181671743641611916707423416120167474604161211674746041612216797428416138167074444161431674746041614416747460416146166974464162011681741141620216697446416203166274404162041670742341620516737413416206165973914162071658743241620816587432416209163274144162101614740041621116557410416212164074004162131691739541621416917405416215169173954162161658743241621816847431416219164074194162201627743041622116407400416223163274144162291645743241623016817411416231164074004162321658743241623416647427416235164574324162361658743241650115947418416502162274354165031592741941650416067433416505161274214165061617744741650715917431416508159874384165091594741841652616227435416527159474184165511610743641655215907424"],
+["Latur", "लातूर", "", "Latur,लातूर,1840,7657|Ahmedpur,अहमदपूर,1871,7694,Ahmadpur|Ausa,औसा,1825,7650|Chakur,चाकूर,1851,7687|Deoni,देवणी,1827,7708|Jalkot,जळकोट,1863,7718|Nilanga,निलंगा,1812,7675|Renapur,रेणापूर,1853,7660|Shirur Anantpal,शिरूर अनंतपाळ,1834,7684|Udgir,उदगीर,1839,7712", "413511185076374135121840765741351318517687413515187176944135161805765341351718397712413518185277074135191827770841352018257650413522180976744135241840768241352718537660413529185576754135301824767841353218637718"],
+["Mumbai City", "मुंबई शहर", "Mumbai,Bombay,मुंबई,Dadar,दादर,Colaba,Worli", "", "40000118957281400002189572814000031895728340000418957282400005189172814000061898728340000718977282400008189572814000091895728140001018977284400011189872834000121900728340001319017284400014190172844000151900728540001619037285400017190572874000181902728240001919037285400020189972834000211893728240002219037285400024189872834000251902728340002618977280400027189972834000281899728340003019007285400031190272854000321900728540003318997284400034190072854000351900728540003719007285"],
+["Mumbai Suburban", "मुंबई उपनगर", "Bandra,Malad,Kandivali,Dahisar,Chembur,Ghatkopar,Mulund,Jogeshwari,Goregaon East,Goregaon West", "Andheri,अंधेरी,1913,7285,Jogeshwari|Borivali,बोरिवली,1923,7286,Kandivali,Dahisar,Malad|Kurla,कुर्ला,1907,7288,Chembur,Ghatkopar,Mulund", "40002919137285400042190772884000431907728840004919107282400050191372854000511906728540005219137285400053191372854000541913728540005519137285400056191372854000571913728540005819137285400059191372854000601913728540006119147282400063191672874000641920728540006519237286400066192372864000671923728640006819237286400069191172874000701907728840007119037289400072190772884000741907728840007519077288400076190772884000771907728840007819077288400079191172934000801907728840008119077288400082190772884000831907728840008419077288400085190772884000861907728840008719077288400088190072904000891903728940009119237286400092192472834000931913728540009419077288400095191372854000961913728540009719237286400098190772884000991913728540010119237286400102192372864001031923728640010419167285"],
+["Nanded", "नांदेड", "", "Nanded,नांदेड,1916,7731|Ardhapur,अर्धापूर,1928,7737|Bhokar,भोकर,1922,7767|Biloli,बिलोली,1877,7772|Degloor,देगलूर,1855,7758,Deglur|Dharmabad,धर्माबाद,1889,7785|Hadgaon,हदगाव,1950,7766|Himayatnagar,हिमायतनगर,1941,7784|Kandhar,कंधार,1887,7719|Kinwat,किनवट,1963,7820|!Loha,लोहा,1894,7712|Mahur,माहूर,1985,7792|Mudkhed,मुदखेड,1916,7750|Mukhed,मुखेड,1857,7739|Naigaon,नायगाव,1885,7753,Naigaon Khairgaon|!Umri,उमरी,1904,7765", "431601191677314316021913772843160319117735431604192277674316051917772643160619087727431704192877374317071897773143170819507766431709188577534317101877777243171118807779431712195077664317131894771243171418877719431715185777394317161868772643171718557758431718184577494317191846773243172119847801431722188277444317231862776743173118777762431736187277594317411834774543174218857708431743196177514317451923774243174618867735431750193077274318011922776743180219417784431803194078074318041963782043180519807819431806191077454318071897776243180818877766431809188977854318101944781443181119667819"],
+["Nandurbar", "नंदुरबार", "", "Nandurbar,नंदुरबार,2137,7424|Akkalkuwa,अक्कलकुवा,2155,7402,Akkalkuva|Akrani (Dhadgaon),अक्राणी (धडगाव),2182,7422,Akrani,Dhadgaon,धडगाव|Navapur,नवापूर,2116,7379,Nawapur|Shahada,शहादा,2155,7447,Shahade|Taloda,तळोदा,2156,7421,Talode", "42540921557447425410214474544254112138744042541221377424425413215674214254142182742242541521557402425416212974054254172159740242541821167379425419215673944254222151743842542321467455425424215974554254262118740342543221777448425442216274324254442159746342545221757403"],
+["Nashik", "नाशिक", "Nasik", "Nashik,नाशिक,2000,7379,Nasik|Baglan (Satana),बागलाण (सटाणा),2059,7420,Baglan,Satana,सटाणा|Chandwad,चांदवड,2033,7424,Chandvad|Deola,देवळा,2045,7424|Dindori,दिंडोरी,2020,7383|Igatpuri,इगतपुरी,1970,7356|Kalwan,कळवण,2049,7403|Malegaon,मालेगाव,2055,7453|Nandgaon,नांदगाव,2031,7466,Manmad,मनमाड|Niphad,निफाड,2008,7411|!Peth,पेठ,2026,7350,Peint|Sinnar,सिन्नर,1985,7400|Surgana,सुरगाणा,2056,7364|Trimbakeshwar,त्र्यंबकेश्वर,1993,7353,Tryambakeshwar,Trimbak|Yeola,येवला,2004,7449,Yevla", "4220012000737942200220007379422003202674154220042028740242200520007379422006203873984220072012744042200820007379422009200073794220101992737242201120007379422012200073794220132000737942210120007379422102203074144221031985740042210419807425422105200073794221121985740042211319857400422201200274004222022020738342220320557453422204201473394222052024738942220620097393422207202073834222082026735042220920187405422210200374044222112056736442221219937353422213199773664222142000737942221520057413422221200874114222222003737242230120107440422302200874114223032008741142230420157415422305203174664223062015742342230820147409422401200073794224021970736542240319707356422501200073794225021983738242260619787405423101203374244231022043741742310420317466423105206074614231062031746642310820637437423110202774224231112028740242311720307408423201205574464232022058744442320320557453423204206974344232052064746242320620677445423208203174664232122045745842321320557430423301205974204233022078741042330320597420423401200474494234022001745742340320137454423501204974034235022044739842410920327481"],
+["Palghar", "पालघर", "", "Palghar,पालघर,1970,7277,Boisar,बोईसर|Dahanu,डहाणू,1997,7271|Jawhar,जव्हार,1991,7323|Mokhada,मोखाडा,1994,7334|Talasari,तलासरी,2015,7290|Vasai,वसई,1936,7280,Virar,विरार,Nalasopara,नालासोपारा,Bassein|Vikramgad,विक्रमगड,1980,7309|!Wada,वाडा,1965,7315", "4011021955727940110319887278401201193672804012021936728040120319427280401207193672804012081935729140120919367280401301194672784013021945727540130319467281401304193672804013051936728040140119707277401402196472734014031972729140140419707277401405197172714015011980727640150219807309401503198772694015041978727540150619707277401601199772714016021997727140160319917323401604199473344016051980730940160620157290401607199172954016081997727140160919977271401610199772714017012012727440170220087273401703199772714213031965731542131219577306"],
+["Parbhani", "परभणी", "", "Parbhani,परभणी,1927,7677|Gangakhed,गंगाखेड,1892,7674|Jintur,जिंतूर,1961,7669|Manwath,मानवत,1930,7650,Manwat|!Palam,पालम,1902,7695|!Pathri,पाथरी,1926,7643|!Purna,पूर्णा,1918,7703|Selu,सेलू,1946,7644,Sailu|Sonpeth,सोनपेठ,1903,7647", "4314011927767743140219217682431503194676444315051930765043150619267643431508194276734315091961766943151019097682431511191877034315141892767443151619037647431521190976694315361890768543153719367668431540194476844315411920765743172019027695"],
+["Pune", "पुणे", "Poona", "Pune City,पुणे शहर,1852,7386|Haveli,हवेली,1852,7386,Pimpri Chinchwad,पिंपरी चिंचवड,Hadapsar,हडपसर,Wagholi,वाघोली|Ambegaon,आंबेगाव,1911,7372,Manchar,मंचर|Baramati,बारामती,1815,7458|Bhor,भोर,1815,7384|Daund,दौंड,1847,7458|Indapur,इंदापूर,1812,7503|Junnar,जुन्नर,1921,7388|Khed (Rajgurunagar),खेड (राजगुरुनगर),1887,7390,Khed,Rajgurunagar,Chakan,चाकण,राजगुरुनगर,खेड|Maval,मावळ,1874,7368,Mawal,Lonavala,लोणावळा,Talegaon Dabhade|Mulshi,मुळशी,1852,7362,Hinjewadi,Hinjawadi,हिंजवडी|Purandar,पुरंदर,1834,7403,Purandhar,Saswad,सासवड|Shirur,शिरूर,1883,7437|Velhe,वेल्हे,1830,7363,Rajgad", "4103011876733741030218747368410401187473684104021874736841040318747368410405187673524104061874736841050118767386410502192173884105031911737241050419107401410505188773904105061874736841050718747368410508191173724105091908735941051019117372410511192173884105121878743041051318877390410515189273834105161911737241100118527386411002185273864110031856738541100418517384411005185273854110061855738941100718547386411008185673784110091854738641101118577387411012185873834110131857738741101418577392411015185773884110161857738741101718577387411018185773874110191852738641102018487435411021185173784110221848743541102318527386411024184874354110251852738641102618487435411027184874354110281852739241103018827503411031185774074110321882750341103318927552411034185774074110351865737941103618537393411037188275034110381882750341103918577407411040185873854110411858738541104218587385411043185873854110441858738541104518567378411046185273864110471860739341104818587385411051186073764110521860737641105718607375411058186073764110601874742541106118597381411062185273864110671852738641106818527386412101185273864121021815745841210318137436412104184074124121051868739041210618747368412107183073634121081855735741210918727377412110185273864121121852736241211518517369412201184874034122021852738641220318567437412204182674424122051815738441220618157384412207185873984122081868741341220918757424412210188374374122111861743441221218307363412213182573904122141848742741221518447441412216186574064122181884742341221918437446412220187774294123011834740341230318287416412304182874324123051819741541230618527352412307185273864123081846739741231118207409412312183474034124011921738841240218877390412403188374054124041892738041240519117372412406191173724124081908738641240919297391412410191774234124111921738841241219217388413102181574584131031812750341310419127410413105181774794131061812750341311018187442413114180674774131151815745841311618157458413120181275034131301833747141313218127503413133182074604138011847745841380218407454"],
+["Raigad", "रायगड", "Raigarh", "Alibag,अलिबाग,1865,7288,Alibaug|Karjat,कर्जत,1891,7332|Khalapur,खालापूर,1883,7328,Khopoli,खोपोली|Mahad,महाड,1808,7342|Mangaon,माणगाव,1823,7329|Mhasla,म्हसळा,1813,7311|Murud,मुरूड,1833,7296|Panvel,पनवेल,1899,7311|!Pen,पेण,1874,7310|Poladpur,पोलादपूर,1798,7346|!Roha,रोहा,1844,7312|Shrivardhan,श्रीवर्धन,1805,7302|Sudhagad (Pali),सुधागड (पाली),1854,7322,Sudhagad,सुधागड|!Tala,तळा,1829,7314|Uran,उरण,1888,7294", "40070218887294400704189172934007071888729440210118137311402102181173344021031851729140210418237329402105181373114021061844731240210718747310402108186572884021091844731240211018057302402111182973144021121835732340211318097300402114180573024021151808734240211618447312402117182373294021201823732940212218237329402125187473104021261844731240220118657288402202185572934022031860729640220418757293402207186572884022081875728840220918667289402301180873424023021810735140230317987346402304184073204023051808734240230618087342402307180873424023081844731240230918087342402401183872934024021825729740240318237296402404181772994101011903733241010218987327410201189173324102021883732841020318797335410204188373284102051865733041020618997311410207188573134102081899731141021019057307410216189173324102181899731141022018377293410221189973114102221890731841521318087342"],
+["Ratnagiri", "रत्नागिरी", "", "Ratnagiri,रत्नागिरी,1699,7331|Chiplun,चिपळूण,1753,7351|Dapoli,दापोली,1776,7319|Guhagar,गुहागर,1748,7319|Khed,खेड,1772,7340|Lanja,लांजा,1686,7355|Mandangad,मंडणगड,1798,7325|Rajapur,राजापूर,1666,7352|Sangameshwar,संगमेश्वर,1719,7355", "41520217987325415203179873254152081797730441521417987325415601174473664156021753735141560317537351415604177673274156051753735141560617747332415607175373514156081727734641560917277346415610172773464156111727734641561216997331415613169973314156141699733141561517167327415616169973314156171699733141561917027342415620169973314156211729733641562616997331415628175273434156291699733141563417557315415637175773304156391774732941564017897343415641175373514156431678736441570117537351415702175173324157031748731941570517487319415706175973184157081762734541570917727340415710177473324157111765734741571217767319415713177973114157141786730941571517457363415716177673194157171792730641571817887343415719176673294157201776731941572217277346415724174873194157261748731941572717657338415728174873194157291738732141573017277346415801169873704158021686735541580317057339415804170773624158051663733741580616667352415807172773464167011686735541670216667352416704167173714167051666735241670716667352416709166673524167121686735541671316667352"],
+["Sangli", "सांगली", "", "Miraj,मिरज,1682,7465,Sangli,सांगली|Atpadi,आटपाडी,1742,7494|!Jat,जत,1705,7522,Jath|Kadegaon,कडेगाव,1730,7433|Kavathe Mahankal,कवठे महांकाळ,1706,7489,Kavathemahankal,कवठेमहांकाळ|Khanapur (Vita),खानापूर (विटा),1727,7454,Khanapur,खानापूर|Palus,पलूस,1709,7446|Shirala,शिराळा,1699,7413|Tasgaon,तासगाव,1704,7460|Walwa (Islampur),वाळवा (इस्लामपूर),1705,7427,Walwa,Islampur,वाळवा,इस्लामपूर", "415301174274944153021705742741530317307433415304173074334153051724743741530617337487415307172774544153081734747841530917387464415310172774544153111728745741531317057427415315174274944154011705742741540217007401415403170174264154041713741941540517067396415406170974224154071700741541540816997413415409170574274154101710741641541117057427415412169974134154131705742741541417057427415415169974134163011705742741630216917435416303169974474163041691746041630516827465416306170474604163071704746041630817097442416309170974464163101709744641631117117477416312170474604163131703743741631417047460416315168274654163161709744641640116797481416402170575224164031713750241640417057522416405170674894164061682746541640716877472416408170274704164091682746541641016827465416411171174784164121705752241641317197560416414168674874164151685745441641616857456416417168274654164181691748741641917067489416420169574724164361682746541643716827465"],
+["Satara", "सातारा", "", "Satara,सातारा,1769,7399|Jaoli (Medha),जावळी (मेढा),1779,7383,Jaoli,Jawali,जावळी|Karad,कराड,1729,7418|Khandala,खंडाळा,1806,7402,Shirwal,शिरवळ|Khatav (Vaduj),खटाव (वडूज),1759,7445,Khatav,Vaduj,खटाव,वडूज|Koregaon,कोरेगाव,1770,7416|Mahabaleshwar,महाबळेश्वर,1792,7366,Panchgani,पाचगणी|!Man (Dahiwadi),माण (दहिवडी),1771,7455,Man,Dahiwadi,माण,दहिवडी|Patan,पाटण,1738,7390|Phaltan,फलटण,1799,7443|!Wai,वाई,1795,7389", "412801181573984128021806739441280317957389412804179573894128051792738041280617927366415001176973994150021806745341500317697399415004176874014150101770741641501117697399415012177973834150131769739941501417497403415015176973994150191769739941502017797383415021177074164150221769739941502317677417415102174474554151031729741841510417297418415105173174234151061740742641510717517415415108172974184151091737741141511017297418415111172974184151121762746741511417297418415115172974184151161770741641512217297418415124172974184152051738739041520617387390415207173873734152091738739041521117387390415212173873904153121743746441550117707416415502177174324155031777743341550417597445415505175974454155061759744541550717577452415508177174554155091763747941551017547433415511175974214155121759744541551317957389415514180674534155151795738941551617957389415517179573894155181755740741551917537407415520175574074155211800742041552218057433415523179974434155241787741341552517907408415526181374044155271759744541552818027427415530179573894155361795738941553717997443415538175974454155391729741841554017507470"],
+["Sindhudurg", "सिंधुदुर्ग", "", "Kudal,कुडाळ,1601,7369,Oros|Devgad,देवगड,1638,7337|Dodamarg,दोडामार्ग,1568,7397|Kankavli,कणकवली,1627,7371|Malvan,मालवण,1606,7346,Malwan|Sawantwadi,सावंतवाडी,1590,7382|Vaibhavwadi,वैभववाडी,1649,7375,Vaibhavvadi|Vengurla,वेंगुर्ला,1586,7363", "416510159073824165111590738241651215687397416513159073824165141590738241651515867363416516158673634165171586736341651815907382416519160173694165201601736941652116117376416522160173694165231586736341652416007361416525159973654165281598737041652915867363416531159073824165341609736741654915787406416550159374024166011638733741660216277371416603161673684166041606736141660516067346416606160673464166081617735041660916277371416610163873574166111638733741661215757405416613163873374166141606734641661516387337416616162773714166201627737141662316427346416626160673464166281601736941663016387337416632160173694167031656736241680116277371416803163873374168041638733741680516467338416806165573344168071638733741681016497375416811165273554168121612737141681316497375"],
+["Solapur", "सोलापूर", "Sholapur", "Solapur North,उत्तर सोलापूर,1767,7591,North Solapur|Solapur South,दक्षिण सोलापूर,1767,7591,South Solapur|Akkalkot,अक्कलकोट,1753,7621|Barshi,बार्शी,1823,7569|Karmala,करमाळा,1841,7519|Madha,माढा,1803,7552|Malshiras,माळशिरस,1786,7491,Akluj,अकलूज|Mangalwedha,मंगळवेढा,1751,7545,Mangalvedhe|Mohol,मोहोळ,1781,7564|Pandharpur,पंढरपूर,1768,7533|Sangola,सांगोला,1744,7519,Sangole", "41300117677591413002176876064130031767759141300417677591413005176775914130061765759741300717677591413008175575894131011789750241310717867491413108178674914131091786749141311117867491413112178775104131131779750641311817797548413202181175194132031841751941320618417519413208180675404132091803755241321018037552413211180375524132121803755241321317817564413214179075634132151767759141321617537621413217174676294132181765763441321917387601413220173676364132211753759841322217797586413223181775274132241767759141322617647619413227174176174132281759760841324817777551413250181375504132511828752841325218167542413253178175644132551771758941330117937537413302178775304133031781756441330417687533413305175175454133061744751941330717447519413308174475194133091728752841331017677497413314174475194133151768753341331717577527413319173575554133221730754341332417917543413401182375694134021806758041340318237569413404182975874134061806759741340918377578413410179975654134111823756941341218237569"],
+["Thane", "ठाणे", "", "Thane,ठाणे,1920,7296,Navi Mumbai,नवी मुंबई,Mira Road,Bhayandar,Bhayander|Ambernath,अंबरनाथ,1920,7317,Ambarnath,Badlapur,बदलापूर|Bhiwandi,भिवंडी,1930,7306|!Kalyan,कल्याण,1924,7314,Dombivli,डोंबिवली|Murbad,मुरबाड,1925,7339|Shahapur,शहापूर,1945,7333|Ulhasnagar,उल्हासनगर,1922,7315", "40060119207296400602192072964006031920729640060419207296400605191973004006061920729640060719207296400608192072964006101919730040061219187303400614191973004006151920729640070119127298400703192072964007061920729640070819157300400709193673334007101936733340110119207296401105192072964011061928728140110719287287401204194973034012061930730642100219227315421004192273154210051922731542110119377318421102192473144211031926732542120119227308421202192473144212031924731442120419327306421301192473144213021932730442130519307306421306191773164213081930730642131119307306421401192573394214021935736042140319297304421501192073174215021920731742150319097330421505192473144215061920731742160119457333421602194573334216031945733342160519247314"]
+];
+const DIST = PLACES.map(([en,mr,al,t])=>({en,mr,al:al?al.split(','):[],t:t.split('|').map(x=>{const weak=x[0]==='!',[e,m,la,lo,...a]=(weak?x.slice(1):x).split(',');return{en:e,mr:m,at:[la/100,lo/100],al:a,weak};})}));
+const PINS = new Map();
+PLACES.forEach((p,d)=>{for(let i=0;i<p[4].length;i+=14){const s=p[4].substr(i,14);PINS.set(s.slice(0,6),{d,at:[s.slice(6,10)/100,s.slice(10)/100]});}});
+
+// Same spelling for the same place: Buldana/Buldhana, Wadegaon/Vadegaon, चांदुर/चांदूर
+function plain(s){
+  return String(s||'').toLowerCase().normalize('NFC').replace(/[^a-z0-9\u0900-\u097f]+/g,' ')
+    .replace(/ph/g,'f').replace(/w/g,'v').replace(/ee/g,'i').replace(/oo/g,'u').replace(/h/g,'').replace(/([a-z])\1+/g,'$1')
+    .replace(/ी/g,'ि').replace(/ू/g,'ु').replace(/़/g,'').trim();
+}
+const NAMES = (()=>{
+  const m=new Map(), add=(s,o)=>{const k=plain(s);if(!k)return;if(!m.has(k))m.set(k,[]);if(!m.get(k).some(x=>x.d===o.d&&x.t===o.t))m.get(k).push(o);};
+  DIST.forEach((D,d)=>{
+    [D.en,D.mr,...D.al].forEach(s=>add(s,{d,t:-1}));
+    D.t.forEach((T,t)=>[T.en,T.mr,...T.al].forEach(s=>add(s,{d,t,weak:T.weak})));
+  });
+  return [...m].sort((a,b)=>b[0].length-a[0].length);
+})();
+
+// Towns that are not the main town of their taluka
+const SPOTS = new Map([['Paratwada Paratwda Paratwara परतवाडा',[21.30,77.52]]].flatMap(([w,at])=>w.split(' ').map(x=>[plain(x),at])));
+
+// Finds the districts, talukas and position named in a piece of text
+function readPlace(text){
+  let s=' '+plain(text)+' '; const hits=[], D=new Set(), T=new Set();
+  for(const [k,items] of NAMES){
+    const key=' '+k+(/[\u0900-\u097f]/.test(k)&&k.length>3?'':' '); let i;
+    while((i=s.indexOf(key))>=0){ hits.push({i,items,at:SPOTS.get(k)}); s=s.slice(0,i+1)+'#'.repeat(k.length)+s.slice(i+1+k.length); }
+  }
+  hits.sort((a,b)=>a.i-b.i);
+  const pin=(String(text||'').match(/\d+/g)||[]).map(p=>PINS.get(p)).find(Boolean);
+  hits.forEach(h=>h.items.forEach(x=>{if(x.t<0)D.add(x.d);}));
+  if(pin&&!D.size) D.add(pin.d);
+  const main=[], town=[];
+  hits.forEach(h=>{
+    const isDist=h.items.some(x=>x.t<0); let c=h.items.filter(x=>x.t>=0);
+    if(c.some(x=>D.has(x.d))) c=c.filter(x=>D.has(x.d)); else c=c.filter(x=>!x.weak);
+    (isDist?town:main).push(...c);
+  });
+  const use=[...main,...town.filter(x=>!main.some(y=>y.d===x.d))];
+  use.forEach(x=>{D.add(x.d);T.add(x.d+':'+x.t);});
+  if(pin&&!use.length) DIST[pin.d].t.forEach((x,t)=>{if(kmApart(pin.at,x.at)<8)T.add(pin.d+':'+t);});
+  let at=pin?.at||hits.find(h=>h.at)?.at||null;
+  if(!at&&use.length){const c=use.filter(x=>x.d===use[0].d).map(x=>DIST[x.d].t[x.t].at);at=[0,1].map(i=>c.reduce((n,p)=>n+p[i],0)/c.length);}
+  if(!at&&D.size) at=DIST[[...D][0]].t[0].at;
+  return {D,T,at,exact:main.length>0||!!pin};
+}
+function placeOf(l){
+  // The address may name only the district while the title names the town
+  const a=readPlace(l.location), b=readPlace(l.title);
+  if(a.D.size&&!a.exact&&b.exact&&[...b.D].every(d=>a.D.has(d))) return b;
+  for(const s of [l.location,l.title,l.desc]){const p=readPlace(s);if(p.D.size)return p;}
+  return {D:new Set(),T:new Set(),at:null};
+}
+function kmApart(a,b){
+  const r=Math.PI/180, h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;
+  return 12742*Math.asin(Math.sqrt(h));
+}
+
+// ── Page numbers ──
+let keepList=false, homeY=0;
+function backHome(){ if(history.state?.depth>0) history.back(); else{ keepList=true; showPage('home'); } }
+
+// ── Phone back button: photo or window → page → list, and only then out of the site ──
+let navPop=false;
+const LAYERS=['lightbox','loginOverlay','shareSheet','filterSheet'];
+const layerOpen=()=>LAYERS.some(id=>$p(id).classList.contains('open'));
+const pageUrl=(page,id)=>location.pathname+(page==='detail'?'#listing-'+id:page==='guide'?'#guide-'+id:'');
+try{ history.scrollRestoration='manual'; }catch(e){}
+function navPage(page){
+  if(navPop) return;
+  const st=history.state||{page:'home',depth:0}, id=page==='detail'?curL?.id:page==='guide'?guideId:undefined, depth=st.depth||0;
+  try{
+    if(page==='home'){ if(depth>0) history.go(-depth); return; }
+    if(!st.layer&&st.page===page&&st.id===id) return;
+    const swap=st.layer||page==='success';
+    history[swap?'replaceState':'pushState']({page,id,depth:swap?Math.max(depth,1):depth+1},'',pageUrl(page,id));
+  }catch(e){}
+}
+function layerOpened(){
+  const st=history.state||{page:'home',depth:0}; if(st.layer||navPop) return;
+  try{ history.pushState({...st,layer:true,depth:(st.depth||0)+1},'',location.href); }catch(e){}
+}
+function layerClosed(){ setTimeout(()=>{ if(!navPop&&history.state?.layer&&!layerOpen()) history.back(); },0); }
+window.addEventListener('popstate',async e=>{
+  const st=e.state||{page:'home',depth:0}, now=document.querySelector('.page.active')?.id.slice(5);
+  navPop=true;
+  try{
+    closeLightbox(); closeModal('loginOverlay'); closeSheet(); closeShareSheet();
+    if(st.page===now&&(st.id===undefined||st.id===(now==='detail'?curL?.id:guideId))) return;
+    if(st.page==='detail') await openDetail(st.id);
+    else if(st.page==='guide'){ guideId=st.id; drawGuide(); showPage('guide'); }
+    else{ keepList=st.page==='home'; showPage(st.page); }
+  }finally{ navPop=false; }
+});
+function goPage(n){ pageOff=(n-1)*PG; loadListings(false); $p('results').scrollIntoView(); }
+function drawPager(total){
+  const el=$p('loadMoreWrap'), last=Math.ceil(total/PG), cur=pageOff/PG+1; el.style.display=last>1?'block':'none'; if(last<2) return;
+  const nums=[...new Set([1,cur-1,cur,cur+1,last])].filter(n=>n>=1&&n<=last), list=[];
+  nums.forEach((n,i)=>{ const gap=i?n-nums[i-1]:1; if(gap===2) list.push(n-1); else if(gap>2) list.push(0); list.push(n); });
+  el.innerHTML=`<div class="pager" role="group" aria-label="${tx('pages')}"><button aria-label="${tx('prev')}" ${cur===1?'disabled':''} onclick="goPage(${cur-1})">‹</button>${list.map(n=>n?`<button ${n===cur?'aria-current="page"':''} onclick="goPage(${n})">${n}</button>`:'<span>…</span>').join('')}<button aria-label="${tx('next')}" ${cur===last?'disabled':''} onclick="goPage(${cur+1})">›</button></div><div class="pager-info">${tx('showing')(pageOff+1,Math.min(pageOff+PG,total),total)}</div>`;
+}
+
+let placeRows=[], placeAll=[], loadSeq=0;
+const $p=id=>document.getElementById(id), nm=o=>lang==='mr'?o.mr:o.en;
+const pinOk=()=>PINS.has($p('pl-pin').value);
+function placeOn(){ return $p('pl-pin').value.length===6||$p('pl-d').value!==''; }
+function placeFilter(rows){
+  const pin=$p('pl-pin').value, d=$p('pl-d').value, t=$p('pl-t').value;
+  if(pin.length===6){
+    const c=PINS.get(pin); if(!c){placeAll=[];return [];}
+    placeAll=rows.map(l=>{const p=placeOf(l);l._km=p.at?kmApart(c.at,p.at):null;return l;}).filter(l=>l._km!==null).sort((a,b)=>a._km-b._km);
+    return placeAll.filter(l=>l._km<=+$p('pl-km').value);
+  }
+  return rows.filter(l=>{const p=placeOf(l);return t!==''?p.T.has(d+':'+t):p.D.has(+d);});
+}
+function kmText(l){ return l._km==null?'':' · '+(l._km<3?tx('kmNear'):tx('kmAway')(Math.round(l._km))); }
+function placeNote(n){
+  const el=$p('placeNote'), pin=$p('pl-pin').value; el.hidden=!placeOn(); if(el.hidden) return;
+  let s;
+  if(pin.length===6) s=pinOk()?tx('pinFound')(n,pin,$p('pl-km').value):tx('pinUnknown')(pin);
+  else { const D=DIST[$p('pl-d').value], T=D.t[$p('pl-t').value]; s=tx('found')(n)+' · '+(T?nm(T)+', ':'')+nm(D); }
+  el.innerHTML=`<span>${esc(s)}</span>${!n&&pinOk()&&placeAll.length?[25,50,100].filter(k=>k>=placeAll[0]._km).slice(0,1).map(k=>`<button class="link-btn" onclick="$p('pl-km').value=${k};loadListings(true)">${tx('widen')(k)}</button>`).join(''):''}<button class="link-btn" onclick="clearPlace()">${tx('clear')}</button>`;
+}
+function fillDistricts(id,first){
+  const el=$p(id), v=el.value, o=(D,i)=>`<option value="${i}">${nm(D)}</option>`;
+  el.innerHTML=`<option value="">${tx(first)}</option><optgroup label="${tx('vid')}">${DIST.slice(0,11).map(o).join('')}</optgroup><optgroup label="${tx('rest')}">${DIST.slice(11).map((D,i)=>o(D,i+11)).join('')}</optgroup>${id==='pf-d'?`<option value="x">${tx('outside')}</option>`:''}`;
+  el.value=v;
+}
+function fillTalukas(id,d,first,keep=''){
+  const el=$p(id), T=DIST[d]?.t.filter(t=>t.en)||[];
+  el.innerHTML=`<option value="">${tx(first)}</option>`+T.map((t,i)=>`<option value="${i}">${nm(t)}</option>`).join('');
+  el.disabled=!T.length; el.value=keep;
+}
+function pickDistrict(){ $p('pl-pin').value=''; fillTalukas('pl-t',$p('pl-d').value,'allTal'); loadListings(true); }
+function pickTaluka(){ $p('pl-pin').value=''; loadListings(true); }
+function typePin(){
+  const el=$p('pl-pin'); el.value=el.value.replace(/\D/g,'');
+  if(el.value.length===6){ $p('pl-d').value=''; fillTalukas('pl-t','','allTal'); loadListings(true); }
+  else if(!$p('placeNote').hidden&&$p('pl-d').value==='') loadListings(true);
+}
+function clearPlace(){ $p('pl-pin').value=''; $p('pl-d').value=''; fillTalukas('pl-t','','allTal'); loadListings(true); }
+function findNow(){
+  const n=$p('pl-pin').value.length;
+  if(n&&n<6){ showToast(tx('pinShort')); $p('pl-pin').focus(); return; }
+  clearTimeout(srchTimer); loadListings(true); $p('results').scrollIntoView();
+}
+// Address typed in the form + chosen taluka, district and PIN code, without repeating what is already there
+function fullLocation(){
+  const a=$p('f-loc').value.trim(), D=DIST[$p('pf-d').value], pin=$p('pf-pin').value, out=[a]; if(!D) return pin.length===6&&!a.includes(pin)?a+', '+pin:a;
+  const mr=/[\u0900-\u097f]/.test(a), n=o=>(mr?o.mr:o.en).replace(/\s*\(.*/,''), T=D.t[$p('pf-t').value], d=+$p('pf-d').value, p=readPlace(a);
+  if(T&&!p.T.has(d+':'+$p('pf-t').value)) out.push(n(T));
+  if(!readPlace(out.join(', ')).D.has(d)||(T&&!a.toLowerCase().includes(n(D).toLowerCase())&&n(T)!==n(D))) out.push(n(D));
+  if(pin.length===6&&!a.includes(pin)) out.push(pin);
+  return out.join(', ');
+}
+
+// ═══════════════════════════════════════
+//  TEXT IN BOTH LANGUAGES, GUIDES
+// ═══════════════════════════════════════
+const TX = {
+ mr:{ title:'प्लॉट, शेती की घर? शोधा एका क्लिकवर!', sub:'विदर्भातील प्रॉपर्टी, एकाच ठिकाणी.', nListings:'जाहिराती', nVerified:'पडताळलेल्या', find:'शोधा',
+  lSearch:'गाव, परिसर किंवा प्रॉपर्टी', searchEg:'उदा. परतवाडा प्लॉट', lState:'राज्य', state:'महाराष्ट्र', lDist:'जिल्हा', lTal:'तालुका', lPin:'किंवा पिन कोड', lKm:'किती अंतरापर्यंत',
+  allDist:'सर्व जिल्हे', allTal:'सर्व तालुके', choose:'निवडा', vid:'विदर्भ', rest:'इतर महाराष्ट्र', outside:'महाराष्ट्राबाहेर',
+  found:n=>`${n} जाहिराती`, pinFound:(n,p,k)=>`${p} पासून ${k} किमी मध्ये ${n} जाहिराती. अंतर अंदाजे आहे.`, pinUnknown:p=>`${p} हा पिन कोड महाराष्ट्राच्या यादीत सापडला नाही.`, pinShort:'6 अंकी पिन कोड लिहा', widen:k=>`${k} किमी पर्यंत पहा`, clear:'साफ करा', kmNear:'3 किमीच्या आत', kmAway:n=>`अंदाजे ${n} किमी`,
+  how:'खरेदी कशी होते?', steps:[['प्रॉपर्टी निवडा','किंमत, क्षेत्र आणि फोटो पाहून आवडलेली प्रॉपर्टी निवडा.'],['जागा पहा','कॉल किंवा WhatsApp करून वेळ ठरवा आणि प्रत्यक्ष जागा पहा.'],['कागद तपासा','7/12, मालकी आणि परवानग्या तपासल्यानंतरच व्यवहार करा.']],
+  before:'खरेदीपूर्वी वाचा', sellH:'प्रॉपर्टी विकायची आहे?', sellP:'फोटो आणि माहितीसह मोफत जाहिरात द्या.', postAd:'जाहिरात द्या', saved:'सेव्ह केलेल्या', myAds:'माझ्या जाहिराती', back:'← मुख्य पान', pages:'पाने', prev:'मागील पान', next:'पुढील पान', showing:(a,b,t)=>`${t} पैकी ${a}–${b} जाहिराती`, sqft:'चौ. फूट', acre:'एकर', guntha:'गुंठे', hectare:'हेक्टर', mapOwn:'Google Maps वर पहा', mapTown:'परिसर नकाशावर पहा', broker:'ब्रोकर', owner:'मालक', adOk:'✓ जाहिरात पडताळलेली', adNo:'अजून पडताळलेली नाही',
+  foot:'खरेदीपूर्वी 7/12, मालकी आणि परवानग्या स्वतः तपासा.', crPhoto:'फोटो', crPin:'पिन कोड माहिती', note:'ही सामान्य माहिती आहे, कायदेशीर सल्ला नाही. व्यवहारापूर्वी वकील आणि संबंधित कार्यालयाकडून खात्री करा.' },
+ en:{ title:'Plot, farm or home? Find it in one click!', sub:'Vidarbha property, all in one place.', nListings:'listings', nVerified:'verified', find:'Search',
+  lSearch:'Town, area or property', searchEg:'e.g. Paratwada plot', lState:'State', state:'Maharashtra', lDist:'District', lTal:'Taluka', lPin:'Or PIN code', lKm:'Within',
+  allDist:'All districts', allTal:'All talukas', choose:'Choose', vid:'Vidarbha', rest:'Rest of Maharashtra', outside:'Outside Maharashtra',
+  found:n=>`${n} ${n===1?'listing':'listings'}`, pinFound:(n,p,k)=>`${n} ${n===1?'listing':'listings'} within ${k} km of ${p}. Distances are approximate.`, pinUnknown:p=>`PIN code ${p} is not in our Maharashtra list.`, pinShort:'Enter a 6-digit PIN code', widen:k=>`Look within ${k} km`, clear:'Clear', kmNear:'within 3 km', kmAway:n=>`about ${n} km`,
+  how:'How does buying work?', steps:[['Choose a property','Compare the price, area and photos.'],['Visit it','Call or WhatsApp to fix a time and see the place yourself.'],['Check the papers','Go ahead only after checking the 7/12, ownership and permissions.']],
+  before:'Read before you buy', sellH:'Want to sell a property?', sellP:'Post a free listing with photos and details.', postAd:'Post a property', saved:'Saved', myAds:'My listings', back:'← Home', pages:'Pages', prev:'Previous page', next:'Next page', showing:(a,b,t)=>`Listings ${a}–${b} of ${t}`, sqft:'sq ft', acre:'acre', guntha:'guntha', hectare:'hectare', mapOwn:'View on Google Maps', mapTown:'View the area on a map', broker:'Broker', owner:'Owner', adOk:'✓ Verified listing', adNo:'Not verified yet',
+  foot:'Check the 7/12, ownership and permissions yourself before buying.', crPhoto:'Photo', crPin:'PIN code data', note:'This is general information, not legal advice. Confirm with a lawyer and the office concerned before any deal.' }
+};
+const tx=k=>TX[lang][k];
+const GUIDES = [
+  { id: "documents",
+    title: { mr: "जमीन घेण्यापूर्वी कोणती कागदपत्रे तपासावी?", en: "Which documents should you check before buying land?" },
+    sum: { mr: "टोकन देण्यापूर्वी तपासायची यादी.", en: "A list to go through before you pay a token amount." },
+    body: {
+      mr: [["मालकी", ["ताजा 7/12 उतारा: विकणाऱ्याचे नाव भोगवटादार म्हणून आहे का ते पहा.", "8अ उतारा: त्या गावातील विक्रेत्याची एकूण जमीन दाखवतो.", "फेरफार नोंदी: जमीन आधीच्या मालकाकडून आजच्या मालकाकडे कशी आली ते कळते.", "जुनी नोंदणीकृत खरेदीखते: वकिलाकडून मालकीची साखळी तपासून घ्या.", "शहरातील किंवा बिगरशेती जागेसाठी मालमत्ता पत्रक (प्रॉपर्टी कार्ड)."]],
+        ["कर्ज आणि थकबाकी", ["7/12 वरील \"इतर हक्क\" रकान्यात बँकेचा बोजा आहे का?", "कर्ज फेडले असेल तर बँकेचे ना-हरकत पत्र मागा.", "मालमत्ता कर, वीज आणि पाणी बिलाच्या ताज्या पावत्या पहा."]],
+        ["बांधकामासाठी", ["बिगरशेती (एनए) वापराचा पुरावा.", "मंजूर लेआउट नकाशा. तुमचा प्लॉट क्रमांक त्यावर दिसला पाहिजे.", "झोन दाखला. आरक्षित जागेवर बांधकाम अडू शकते.", "तयार घर असेल तर बांधकाम परवानगी."]],
+        ["इथे थांबा", ["विक्रेत्याचे नाव कागदावर नाही.", "मूळ मालक वारला आहे, पण सर्व वारसांची संमती नाही.", "\"कागद नंतर देतो, आधी पैसे द्या\" असे सांगितले जाते.", "कागदावरील क्षेत्र आणि जागेवरील मोजमाप जुळत नाही."]]],
+      en: [["Ownership", ["A recent 7/12 extract: is the seller named as the occupant?", "The 8A extract: shows all the land the seller holds in that village.", "Mutation entries: show how the land passed to the present owner.", "Old registered sale deeds: ask a lawyer to trace the chain of ownership.", "A property card for city or non-agricultural land."]],
+        ["Loans and dues", ["Does the \"other rights\" column of the 7/12 show a bank charge?", "If a loan was repaid, ask for the bank's no-objection letter.", "See recent property tax, electricity and water receipts."]],
+        ["If you plan to build", ["Proof that non-agricultural (NA) use is allowed.", "The approved layout plan, with your plot number on it.", "A zone certificate. Building can be blocked on reserved land.", "Building permission, if the house already exists."]],
+        ["Stop here if", ["The seller's name is not on the papers.", "The recorded owner has died and not every heir has agreed.", "You are told \"pay first, papers later\".", "The area on paper does not match the measurement on the ground."]]] } },
+  { id: "satbara",
+    title: { mr: "7/12 उतारा कसा वाचावा?", en: "How do you read a 7/12 extract?" },
+    sum: { mr: "कोणता रकाना काय सांगतो आणि कुठे लक्ष द्यावे.", en: "What each part says and where to look closely." },
+    body: {
+      mr: [["7/12 म्हणजे काय?", "गाव नमुना 7 मध्ये मालकी आणि हक्कांची नोंद असते. गाव नमुना 12 मध्ये पिकांची नोंद असते. दोन्ही एकत्र म्हणजे 7/12 उतारा."],
+        ["उतारा कुठे मिळतो?", "महाराष्ट्र शासनाच्या महाभूलेख संकेतस्थळावर जिल्हा, तालुका, गाव आणि गट क्रमांक निवडून उतारा पाहता येतो. बँक किंवा कायदेशीर कामासाठी डिजिटल स्वाक्षरी असलेला उतारा घ्या."],
+        ["काय तपासावे?", ["गट किंवा सर्व्हे क्रमांक: विक्रेत्याने सांगितलेलाच आहे का?", "भोगवटादाराचे नाव: विक्रेता तोच आहे का? एकापेक्षा जास्त नावे असतील तर सर्वांची संमती लागते.", "क्षेत्र: हेक्टर, आर आणि चौरस मीटरमध्ये असते. आमच्या कॅल्क्युलेटरने गुंठे किंवा एकर काढा.", "इतर हक्क: कर्ज, कूळ, वाट किंवा वादाची नोंद इथे दिसते.", "भोगवटादार वर्ग: वर्ग 2 जमीन विकण्यासाठी परवानगी लागू शकते."]],
+        ["एवढ्यावर थांबू नका", "7/12 हा महसूल नोंदीचा उतारा आहे. फक्त त्यावरून मालकी पूर्ण सिद्ध होत नाही. खरेदीखत आणि फेरफार नोंदीही तपासा."]],
+      en: [["What is a 7/12?", "Village form 7 records ownership and rights. Village form 12 records crops. Together they make the 7/12 extract."],
+        ["Where do you get it?", "On the Maharashtra government's Mahabhulekh website, choose the district, taluka, village and gat number to view it. For a bank or legal work, get the digitally signed copy."],
+        ["What should you check?", ["Gat or survey number: is it the one the seller told you?", "Occupant's name: is it the seller? If there are several names, all of them must agree.", "Area: printed in hectares, ares and square metres. Use our calculator to get guntas or acres.", "Other rights: loans, tenants, rights of way and disputes appear here.", "Occupant class: class 2 land may need permission before it is sold."]],
+        ["Do not stop there", "The 7/12 is a revenue record. On its own it does not fully prove ownership. Check the sale deed and mutation entries too."]] } },
+  { id: "na-plot",
+    title: { mr: "एनए प्लॉट आणि शेतजमीन यात फरक काय?", en: "NA plot or farm land: what is the difference?" },
+    sum: { mr: "घर बांधायचे असेल तर आधी हे वाचा.", en: "Read this first if you want to build a house." },
+    body: {
+      mr: [["थोडक्यात", "शेतजमीन शेतीसाठी असते. बिगरशेती (एनए) जमिनीवर घर, दुकान किंवा इतर ठरलेला वापर करता येतो. म्हणून दोन्हींच्या किमतीत मोठा फरक असतो."],
+        ["घर बांधायचे असेल तर", ["झोन दाखला आधी पहा.", "प्लॉट मंजूर लेआउटमध्ये आहे का ते तपासा.", "रस्ता कागदावर आणि जागेवर दोन्हीकडे आहे का ते पहा.", "कर्ज घ्यायचे असेल तर बँकेला कागद आधीच दाखवा."]],
+        ["शेतजमीन घ्यायची असेल तर", ["महाराष्ट्रात शेतजमीन घेण्यासाठी साधारणपणे खरेदीदार शेतकरी असावा लागतो. तुमच्या बाबतीत काय लागू होते ते तहसील कार्यालयात विचारा.", "विहीर, वीज जोडणी आणि शेतापर्यंतची वाट जागेवर जाऊन पहा.", "हद्दीबद्दल शंका असेल तर सरकारी मोजणी करून घ्या."]],
+        ["\"एनए होणार आहे\" असे सांगितले तर", "आज कागदावर काय आहे तेच खरे माना. एनए परवानगीचे नियम अलीकडे बदलले आहेत. सध्याचा नियम तहसील किंवा नियोजन कार्यालयात विचारा."]],
+      en: [["In short", "Farm land is for farming. Non-agricultural (NA) land can be used for a house, shop or another stated purpose. That is why their prices differ so much."],
+        ["If you want to build", ["Look at the zone certificate first.", "Check that the plot is in an approved layout.", "Check that the road exists both on paper and on the ground.", "If you need a loan, show the papers to the bank early."]],
+        ["If you want farm land", ["In Maharashtra the buyer of farm land usually has to be a farmer. Ask the tehsil office what applies to you.", "Visit and check the well, power connection and the way to the field.", "If you doubt the boundary, get an official survey done."]],
+        ["If you hear \"NA is coming soon\"", "Trust only what the papers say today. The rules for NA permission have changed recently. Ask the tehsil or planning office for the current rule."]] } },
+  { id: "home-loan",
+    title: { mr: "गृहकर्ज घेण्यापूर्वी काय पाहावे?", en: "What should you check before a home loan?" },
+    sum: { mr: "EMI, कागदपत्रे आणि विसरले जाणारे खर्च.", en: "EMI, papers and the costs people forget." },
+    body: {
+      mr: [["किती कर्ज मिळेल?", "बँक तुमचे उत्पन्न, चालू हप्ते आणि मालमत्तेची किंमत पाहते. पूर्ण किमतीचे कर्ज मिळत नाही, म्हणून काही रक्कम स्वतःकडे हवी."],
+        ["लागणारी कागदपत्रे", ["पॅन, आधार आणि फोटो.", "नोकरी असेल तर पगारपत्रक, फॉर्म 16 आणि बँक स्टेटमेंट.", "व्यवसाय असेल तर आयकर विवरणपत्रे आणि बँक स्टेटमेंट.", "मालमत्तेची कागदपत्रे आणि मंजूर नकाशा."]],
+        ["हे खर्च वेगळे ठेवा", ["मुद्रांक शुल्क आणि नोंदणी फी.", "बँकेची प्रक्रिया फी आणि मूल्यांकन खर्च.", "वकिलाची फी.", "घराची दुरुस्ती, वीज आणि पाणी जोडणी."]],
+        ["EMI कसा निवडावा?", "मुदत वाढवली की EMI कमी होतो, पण एकूण व्याज वाढते. व्याजदर 2 टक्क्यांनी वाढला तरी हप्ता झेपेल का, ते आमच्या कॅल्क्युलेटरमध्ये तपासा."]],
+      en: [["How much can you borrow?", "The bank looks at your income, running EMIs and the value of the property. It does not lend the full price, so you need some money of your own."],
+        ["Papers you need", ["PAN, Aadhaar and photos.", "Salary slips, Form 16 and bank statements if you have a job.", "Income tax returns and bank statements if you run a business.", "Property papers and the approved plan."]],
+        ["Keep money aside for", ["Stamp duty and registration fee.", "The bank's processing and valuation charges.", "The lawyer's fee.", "Repairs, electricity and water connections."]],
+        ["How to choose the EMI", "A longer term lowers the EMI but raises the total interest. Use our calculator to see if you could still pay if the rate rose by 2 percentage points."]] } }
+];
+// Area with its unit. A bare number is square feet; large farm areas also show acres. An empty area is read from the title.
+const UNITS=[['sqft',/^(sq\.?\s*(ft|feet|foot)|sqft|square\s*(feet|foot|ft)|चौ|चौरस|स्क्वे)/i],['acre',/^(acre|एकर)/i],['guntha',/^(gunt|गुंठ)/i],['hectare',/^(hect|हेक्टर)/i]];
+function areaText(l){
+  const num=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2}), show=(n,u)=>num(n)+' '+tx(u);
+  let s=String(l.area||'').trim();
+  if(!s) s=(String(l.title||'').match(/[\d,.]+\s*(?:sq\.?\s*f|square\s*f|स्क्वे|चौ|acre|एकर|गुंठ|gunt)\S*/i)||[''])[0];
+  const m=s.match(/^([\d,]*\.?\d+)[\s-]*(.*)$/); if(!m) return s;
+  const n=parseFloat(m[1].replace(/,/g,'')); let u=UNITS.find(x=>x[1].test(m[2]))?.[0];
+  if(!u&&!m[2]&&n>=100) u='sqft';
+  if(!u) return s;
+  return u==='sqft'&&l.category==='Farm'&&n>=21780?`${show(n/43560,'acre')} (${show(n,u)})`:show(n,u);
+}
+function areaInput(){ const v=$p('f-area').value.trim(); return v?v+' '+$p('f-unit').value:''; }
+
+// Location and seller boxes on the property page. Without the seller's own map link, the button opens the town.
+function drawSeller(l){
+  const own=/^https?:/.test(l.maps_url||'')?l.maps_url:'', p=placeOf(l), en=o=>o.en.replace(/\s*\(.*/,'');
+  const [d,t]=([...p.T][0]||([...p.D][0]??'')+':').split(':'), D=DIST[d], T=D?.t[t];
+  const town=D?[...new Set([T&&en(T),en(D),'Maharashtra'].filter(Boolean))].join(', '):'';
+  $p('d-area').textContent=areaText(l)||'–';
+  const url=own||(town?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(town):'');
+  $p('d-map-wrap').innerHTML=`<div class="map-text">${esc(l.location)}${!own&&D?`<small>${esc([T&&nm(T),nm(D)].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '))}</small>`:''}</div>${url?`<a class="map-btn" href="${esc(url)}" target="_blank" rel="noopener">${tx(own?'mapOwn':'mapTown')}</a>`:''}`;
+  $p('d-avatar').textContent=(String(l.seller||'').trim().match(/^\P{M}\p{M}*/u)||['–'])[0].toUpperCase();
+  $p('d-stype').textContent=tx(l.seller_type==='Broker'?'broker':'owner');
+  $p('d-sver').textContent=tx(l.verified?'adOk':'adNo'); $p('d-sver').className=l.verified?'':'no';
+}
+let guideId='';
+function drawGuide(){
+  const g=GUIDES.find(x=>x.id===guideId); if(!g) return;
+  $p('guideBody').innerHTML=`<button class="link-btn" onclick="backHome()">${tx('back')}</button><h1>${esc(g.title[lang])}</h1><p class="lead">${esc(g.sum[lang])}</p>${g.body[lang].map(([h,b])=>`<h2>${esc(h)}</h2>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(b)}</p>`}`).join('')}<p class="note">${tx('note')}</p>`;
+}
+function openGuide(id){ guideId=id; drawGuide(); showPage('guide'); }
+function applyLang(){
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx(e.dataset.t));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));
+  $p('hero-title').textContent=tx('title'); $p('hero-sub').textContent=tx('sub');
+  $p('howSteps').innerHTML=tx('steps').map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('');
+  $p('readList').innerHTML=GUIDES.map(g=>`<button onclick="openGuide('${g.id}')"><h3>${esc(g.title[lang])}</h3><p>${esc(g.sum[lang])}</p></button>`).join('');
+  fillDistricts('pl-d','allDist'); fillTalukas('pl-t',$p('pl-d').value,'allTal',$p('pl-t').value);
+  fillDistricts('pf-d','choose'); fillTalukas('pf-t',$p('pf-d').value,'choose',$p('pf-t').value);
+  drawGuide(); if(curL) drawSeller(curL);
+}
+applyLang();
+
 let taps=0;
 document.querySelector('.nav-logo').addEventListener('click',()=>{if(++taps>=5){taps=0;showPage('admin');}});
 
 // ── DEEP LINK HANDLER ──
 async function handleDeepLink(){
   const hash=window.location.hash;
+  // A shared link opens on top of the home page, so Back leads to the list
+  if(!(history.state?.depth>0&&history.state.id&&hash.endsWith(history.state.id))) try{ history.replaceState({page:'home',depth:0},'',location.pathname); }catch(e){}
   if(hash && hash.startsWith('#listing-')){
     const id=hash.replace('#listing-','').trim();
     if(id && id.length>10) await openDetail(id);
-  }
+  } else if(GUIDES.some(g=>hash==='#guide-'+g.id)){ guideId=hash.slice(7); drawGuide(); showPage('guide'); }
 }
-window.addEventListener('popstate',()=>{
-  const hash=window.location.hash;
-  if(!hash||!hash.startsWith('#listing-')){
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-    document.getElementById('page-home').classList.add('active');
-    document.getElementById('bottomNav').style.display='flex';
-    document.getElementById('bn-home').classList.add('active');
-  }
-});
 async function initApp(){ await init(); await handleDeepLink(); }
 initApp();
 </script>
